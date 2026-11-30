@@ -1,0 +1,9 @@
+{
+  "model": "gpt-6-astra",
+  "host": "Codex CLI exec, read-only sandbox, Python allowed, only the file in the folder",
+  "recorded": "2026-11-30",
+  "task": "quick",
+  "prompt": "There is a CSV file orders_2025.csv in this folder: the 2025 export of an online shop for coffee and tea, one row per order line. What is the best-selling product, and in which month did we sell the most? You may run Python with pandas to look at the file. Answer briefly and show the pandas code you used.",
+  "answer": "By **net units sold**, subtracting returns/cancellations:\n\n- **Best-selling product:** Coffee Capsules 20 pcs (C106) — **6,172 units**.\n- **Highest-selling month overall:** December 2025 — **6,829 units** across all products.\n\n```python\nimport pandas as pd\n\ndf = pd.read_csv('orders_2025.csv', parse_dates=['InvoiceDate'])\n# Keep negative quantities so returns/cancellations reduce sales.\nproducts = df.groupby(['StockCode', 'Description'])['Quantity'].sum()\nmonths = df.groupby(df['InvoiceDate'].dt.to_period('M'))['Quantity'].sum()\n\nprint(products.nlargest(1))\nprint(months.nlargest(1))\n```",
+  "note": "The answer is unchanged except that folder paths of the recording computer are removed."
+}

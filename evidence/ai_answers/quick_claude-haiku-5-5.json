@@ -1,0 +1,9 @@
+{
+  "model": "claude-haiku-5-5",
+  "host": "Claude Code headless, Python allowed, only the file in the folder",
+  "recorded": "2026-11-30",
+  "task": "quick",
+  "prompt": "There is a CSV file orders_2025.csv in this folder: the 2025 export of an online shop for coffee and tea, one row per order line. What is the best-selling product, and in which month did we sell the most? You may run Python with pandas to look at the file. Answer briefly and show the pandas code you used.",
+  "answer": "**Best-selling product:** Coffee Capsules 20 pcs, with 6,172 units net.\n\n**Month with the most sales:** December 2025, with 6,829 units net. It is also the top month by revenue, at about 76,070.\n\nCancellations are subtracted, because the file has 452 cancellation lines with negative quantities. I checked two things. Removing the 118 exact duplicate rows does not change either answer. Counting only the positive sales lines would change the product to Chocolate Beans 150 g, because one 6,000-unit order (invoice 549646) has no offsetting sale in that view. Its cancellation (C570742) removes it in the net view.\n\nThe core of the code:\n\n```python\nimport pandas as pd\n\ndf = pd.read_csv(\"orders_2025.csv\", dtype={\"InvoiceNo\": str})\ndf[\"InvoiceDate\"] = pd.to_datetime(df[\"InvoiceDate\"])\ndf[\"Month\"] = df[\"InvoiceDate\"].dt.to_period(\"M\")\n\n# Net units: cancellation lines (negative Quantity) reduce the totals\nbest_product = df.groupby(\"Description\")[\"Quantity\"].sum().idxmax()\nbest_month = df.groupby(\"Month\")[\"Quantity\"].sum().idxmax()\n\nprint(best_product, best_month)  # Coffee Capsules 20 pcs, 2025-12\n```\n\nThe full script with the sensitivity checks is at `analyze_orders.py`.",
+  "note": "The answer is unchanged except that folder paths of the recording computer are removed."
+}

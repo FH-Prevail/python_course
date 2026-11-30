@@ -1,0 +1,523 @@
+{
+  "data": {
+    "rows_raw": 19204,
+    "columns": 8,
+    "column_names": [
+      "InvoiceNo",
+      "StockCode",
+      "Description",
+      "Quantity",
+      "InvoiceDate",
+      "UnitPrice",
+      "CustomerID",
+      "Country"
+    ],
+    "first_day": "2025-01-01",
+    "last_day": "2025-12-31",
+    "repeated_rows": 118,
+    "repeated_days": [
+      "2025-03-17",
+      "2025-03-18"
+    ],
+    "rows": 19086,
+    "return_rows": 448,
+    "return_invoices": 441,
+    "no_customer_rows": 1267,
+    "no_customer_rows_share": 6.6,
+    "invoices": 6334,
+    "orders": 5893,
+    "guest_orders": 521,
+    "customers": 1012,
+    "products": 36,
+    "countries": 7,
+    "quantity_min": -6000,
+    "quantity_max": 6000,
+    "return_rows_raw": 452,
+    "no_customer_rows_raw": 1277,
+    "austria_rows_raw": 11362,
+    "rows_50_units_raw": 1,
+    "guest_orders_share": 8.8,
+    "sample_rows": [
+      {
+        "InvoiceNo": "540056",
+        "Description": "Espresso Beans 1 kg",
+        "Quantity": 1,
+        "InvoiceDate": "2025-01-02 11:56",
+        "UnitPrice": "24.90",
+        "CustomerID": "13920",
+        "Country": "Austria"
+      },
+      {
+        "InvoiceNo": "540056",
+        "Description": "Coffee Capsules 20 pcs",
+        "Quantity": 1,
+        "InvoiceDate": "2025-01-02 11:56",
+        "UnitPrice": "7.90",
+        "CustomerID": "13920",
+        "Country": "Austria"
+      },
+      {
+        "InvoiceNo": "540056",
+        "Description": "Biscotti 200 g",
+        "Quantity": 1,
+        "InvoiceDate": "2025-01-02 11:56",
+        "UnitPrice": "4.90",
+        "CustomerID": "13920",
+        "Country": "Austria"
+      },
+      {
+        "InvoiceNo": "C570001",
+        "Description": "Organic Arabica 500 g",
+        "Quantity": -1,
+        "InvoiceDate": "2025-01-08 08:13",
+        "UnitPrice": "15.90",
+        "CustomerID": "",
+        "Country": "Austria"
+      },
+      {
+        "InvoiceNo": "C570002",
+        "Description": "Paper Filters 100 pcs",
+        "Quantity": -4,
+        "InvoiceDate": "2025-01-08 08:34",
+        "UnitPrice": "3.90",
+        "CustomerID": "14950",
+        "Country": "Austria"
+      }
+    ]
+  },
+  "revenue": {
+    "net": 547067.3,
+    "net_eur": 547067,
+    "raw_sum": 550220.4,
+    "returns_dropped": 590029.6,
+    "no_guests": 526006.6,
+    "returned_value": 42962.3,
+    "guest_revenue": 21060.7,
+    "guest_revenue_share": 3.8,
+    "repeated_value": 3153.1
+  },
+  "choices": [
+    {
+      "choice": "Nothing cleaned: sum everything",
+      "revenue": 550220.4,
+      "revenue_eur": 550220,
+      "best_product": "Coffee Capsules 20 pcs",
+      "best_units": 6172,
+      "best_month": "December"
+    },
+    {
+      "choice": "Repeats removed, then returns deleted",
+      "revenue": 590029.6,
+      "revenue_eur": 590030,
+      "best_product": "Chocolate Beans 150 g",
+      "best_units": 9042,
+      "best_month": "November"
+    },
+    {
+      "choice": "Repeats removed, then guests deleted",
+      "revenue": 526006.6,
+      "revenue_eur": 526007,
+      "best_product": "Coffee Capsules 20 pcs",
+      "best_units": 5921,
+      "best_month": "December"
+    },
+    {
+      "choice": "Our rules",
+      "revenue": 547067.3,
+      "revenue_eur": 547067,
+      "best_product": "Coffee Capsules 20 pcs",
+      "best_units": 6134,
+      "best_month": "December"
+    }
+  ],
+  "cancelled": {
+    "invoice": "549646",
+    "return_invoice": "C570742",
+    "product": "Chocolate Beans 150 g",
+    "quantity": 6000,
+    "day": "2025-11-12",
+    "back_day": "2025-11-14",
+    "value": 33000.0,
+    "value_eur": 33000,
+    "country": "Germany",
+    "has_customer": false
+  },
+  "products": {
+    "top10": [
+      {
+        "product": "Coffee Capsules 20 pcs",
+        "units": 6134
+      },
+      {
+        "product": "Paper Filters 100 pcs",
+        "units": 4564
+      },
+      {
+        "product": "Espresso Beans 1 kg",
+        "units": 4482
+      },
+      {
+        "product": "Biscotti 200 g",
+        "units": 3852
+      },
+      {
+        "product": "Filter Coffee 500 g",
+        "units": 3822
+      },
+      {
+        "product": "Earl Grey 100 g",
+        "units": 3476
+      },
+      {
+        "product": "Sugar Sticks 100 pcs",
+        "units": 3430
+      },
+      {
+        "product": "Cold Brew Bottle 330 ml",
+        "units": 3258
+      },
+      {
+        "product": "Herbal Mix 100 g",
+        "units": 3113
+      },
+      {
+        "product": "Vanilla Syrup 250 ml",
+        "units": 2998
+      }
+    ],
+    "best": {
+      "product": "Coffee Capsules 20 pcs",
+      "units": 6134
+    },
+    "second": {
+      "product": "Paper Filters 100 pcs",
+      "units": 4564
+    },
+    "best_by_revenue": {
+      "product": "Espresso Beans 1 kg",
+      "revenue": 111601.8,
+      "revenue_eur": 111602
+    },
+    "return_rate_top": [
+      {
+        "product": "Chocolate Beans 150 g",
+        "rate": 67.0,
+        "sold": 9042,
+        "returned": 6059
+      },
+      {
+        "product": "Espresso Machine Compact",
+        "rate": 50.0,
+        "sold": 2,
+        "returned": 1
+      },
+      {
+        "product": "Glass Teapot 1 l",
+        "rate": 21.9,
+        "sold": 383,
+        "returned": 84
+      }
+    ],
+    "most_return_lines": {
+      "product": "Glass Teapot 1 l",
+      "lines": 72
+    },
+    "teapot": {
+      "product": "Glass Teapot 1 l",
+      "sold": 383,
+      "returned": 84,
+      "rate": 21.9,
+      "return_lines": 72
+    }
+  },
+  "months": {
+    "names": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "revenue": [
+      41406.5,
+      40877.3,
+      37524.1,
+      45167.8,
+      42787.6,
+      47925.9,
+      40033.4,
+      30429.7,
+      48276.9,
+      48028.0,
+      48540.2,
+      76069.9
+    ],
+    "revenue_k": [
+      41.4,
+      40.9,
+      37.5,
+      45.2,
+      42.8,
+      47.9,
+      40.0,
+      30.4,
+      48.3,
+      48.0,
+      48.5,
+      76.1
+    ],
+    "orders": [
+      458,
+      456,
+      442,
+      476,
+      466,
+      481,
+      434,
+      398,
+      510,
+      515,
+      542,
+      715
+    ],
+    "best": {
+      "month": "December",
+      "number": 12,
+      "revenue": 76069.9,
+      "revenue_eur": 76070
+    },
+    "worst": {
+      "month": "August",
+      "number": 8,
+      "revenue": 30429.7,
+      "revenue_eur": 30430
+    }
+  },
+  "countries": {
+    "table": [
+      {
+        "country": "Austria",
+        "orders": 3563,
+        "revenue": 280365.3,
+        "revenue_eur": 280365,
+        "per_order": 78.69
+      },
+      {
+        "country": "Germany",
+        "orders": 1367,
+        "revenue": 139734.6,
+        "revenue_eur": 139735,
+        "per_order": 102.22
+      },
+      {
+        "country": "Switzerland",
+        "orders": 369,
+        "revenue": 80649.2,
+        "revenue_eur": 80649,
+        "per_order": 218.56
+      },
+      {
+        "country": "Italy",
+        "orders": 177,
+        "revenue": 14950.0,
+        "revenue_eur": 14950,
+        "per_order": 84.46
+      },
+      {
+        "country": "Czechia",
+        "orders": 166,
+        "revenue": 8340.9,
+        "revenue_eur": 8341,
+        "per_order": 50.25
+      },
+      {
+        "country": "Hungary",
+        "orders": 135,
+        "revenue": 17282.2,
+        "revenue_eur": 17282,
+        "per_order": 128.02
+      },
+      {
+        "country": "Slovenia",
+        "orders": 116,
+        "revenue": 5745.1,
+        "revenue_eur": 5745,
+        "per_order": 49.53
+      }
+    ],
+    "most_orders": {
+      "country": "Austria",
+      "orders": 3563
+    },
+    "highest_per_order": {
+      "country": "Switzerland",
+      "per_order": 218.56
+    }
+  },
+  "bug": {
+    "wrong": {
+      "Switzerland": 54.38,
+      "Hungary": 37.17,
+      "Germany": 31.3,
+      "Italy": 25.91,
+      "Austria": 24.87,
+      "Czechia": 18.05,
+      "Slovenia": 15.96
+    },
+    "right": {
+      "Switzerland": 218.56,
+      "Hungary": 128.02,
+      "Germany": 102.22,
+      "Italy": 84.46,
+      "Austria": 78.69,
+      "Czechia": 50.25,
+      "Slovenia": 49.53
+    },
+    "country": "Switzerland",
+    "wrong_top": 54.38,
+    "right_top": 218.56,
+    "tiny": {
+      "invoices": [
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "lines": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "order_values": [
+        60,
+        40
+      ],
+      "mean_order_value": 50.0,
+      "mean_of_lines": 25.0
+    }
+  },
+  "customers": {
+    "n": 1012,
+    "orders_min": 1,
+    "orders_max": 40,
+    "value_min": 11.8,
+    "value_max": 381.4,
+    "value_min_eur": 12,
+    "value_max_eur": 381,
+    "segments": [
+      {
+        "segment": "Occasional buyers",
+        "customers": 622,
+        "customers_share": 61.5,
+        "orders_mean": 1.8,
+        "value_mean": 42.5,
+        "revenue": 47358.4,
+        "revenue_eur": 47358,
+        "revenue_share": 8.7
+      },
+      {
+        "segment": "Regulars",
+        "customers": 240,
+        "customers_share": 23.7,
+        "orders_mean": 12.1,
+        "value_mean": 44.7,
+        "revenue": 129772.8,
+        "revenue_eur": 129773,
+        "revenue_share": 23.7
+      },
+      {
+        "segment": "Gift buyers",
+        "customers": 108,
+        "customers_share": 10.7,
+        "orders_mean": 1.9,
+        "value_mean": 205.5,
+        "revenue": 42451.5,
+        "revenue_eur": 42452,
+        "revenue_share": 7.8
+      },
+      {
+        "segment": "Business customers",
+        "customers": 42,
+        "customers_share": 4.2,
+        "orders_mean": 27.6,
+        "value_mean": 265.0,
+        "revenue": 306423.9,
+        "revenue_eur": 306424,
+        "revenue_share": 56.0
+      }
+    ],
+    "sizes_scaled": [
+      622,
+      240,
+      108,
+      42
+    ],
+    "unscaled_bands": [
+      {
+        "customers": 861,
+        "value_from": 11,
+        "value_to": 104,
+        "orders_from": 1,
+        "orders_to": 17,
+        "mix": "621 occasional buyers, 240 regulars"
+      },
+      {
+        "customers": 50,
+        "value_from": 119,
+        "value_to": 200,
+        "orders_from": 1,
+        "orders_to": 36,
+        "mix": "45 gift buyers, 4 business customers, 1 occasional buyers"
+      },
+      {
+        "customers": 80,
+        "value_from": 200,
+        "value_to": 270,
+        "orders_from": 1,
+        "orders_to": 35,
+        "mix": "60 gift buyers, 20 business customers"
+      },
+      {
+        "customers": 21,
+        "value_from": 273,
+        "value_to": 381,
+        "orders_from": 1,
+        "orders_to": 40,
+        "mix": "18 business customers, 3 gift buyers"
+      }
+    ],
+    "agreement_unscaled": 0.42,
+    "guest_revenue_share": 3.8,
+    "scale_demo": {
+      "gift": {
+        "customer": 14653,
+        "orders": 2,
+        "value_per_order": 205.0
+      },
+      "business": {
+        "customer": 14936,
+        "orders": 27,
+        "value_per_order": 268.0
+      },
+      "occasional": {
+        "customer": 13020,
+        "orders": 2,
+        "value_per_order": 43.0
+      },
+      "sd_orders": 6.6,
+      "sd_value": 67.2,
+      "raw_gift_business": 67.8,
+      "raw_gift_occasional": 162.0,
+      "scaled_gift_business": 3.93,
+      "scaled_gift_occasional": 2.41
+    }
+  }
+}

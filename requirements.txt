@@ -1,0 +1,10 @@
+# The session runs in Google Colab, where all of this is installed already.
+# These are for running the notebooks and the checks on your own computer.
+pandas>=2.2
+numpy
+matplotlib
+scikit-learn
+jupyterlab
+nbformat
+nbclient
+ipykernel

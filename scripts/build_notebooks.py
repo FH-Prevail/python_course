@@ -176,7 +176,7 @@ print(product, "x", quantity, "=", round(total, 2))
     md("""
 The first line shows `26.700000000000003`. Nothing is broken: a computer stores decimals in binary and cannot hit every decimal exactly. `round(total, 2)` rounds to two decimals, here to cents.
 
-Python is **dynamically typed**: the type belongs to the value, not to the name. The same name can hold a number now and a text later.
+*(at home)* Python is **dynamically typed**: the type belongs to the value, not to the name. The same name can hold a number now and a text later.
 """),
     code('''
 x = 5
@@ -209,7 +209,7 @@ print(data[2:4])    # a slice: from position 2 up to, but not including, positio
 print(len(data))    # how many items
 # CHECK: 1, john, 10, [3, 'john'], 6
 '''),
-    md("You can index and slice a **string** (text) like a list. It also brings its own tools, which you call with a dot. Unlike a list, a string cannot be changed in place: `name.upper()` gives you a new string and leaves `name` as it was."),
+    md("*(at home)* You can index and slice a **string** (text) like a list. It also brings its own tools, which you call with a dot. Unlike a list, a string cannot be changed in place: `name.upper()` gives you a new string and leaves `name` as it was."),
     code('''
 name = "hello my name is Sina"
 
@@ -229,7 +229,7 @@ print("cheapest:", min(prices), " dearest:", max(prices), " sum:", round(sum(pri
 print(sorted(prices))
 # CHECK: cheapest: 3.9  dearest: 24.9  sum: 50.6
 '''),
-    md("A **dictionary** looks a value up by its name (the key) instead of its position. One order line could look like this:"),
+    md("*(at home)* A **dictionary** looks a value up by its name (the key) instead of its position. One order line could look like this:"),
     code('''
 order_line = {"product": "Moka Pot", "quantity": 2, "unit_price": 29.90}
 print(order_line["product"], order_line["quantity"] * order_line["unit_price"])
@@ -258,7 +258,7 @@ else:
     print("x is less than 5")
 # CHECK: x is greater than 5
 '''),
-    md("For Python almost everything counts as true. Only \"nothing\" counts as false: `0`, an empty text, an empty list."),
+    md("*(at home)* For Python almost everything counts as true. Only \"nothing\" counts as false: `0`, an empty text, an empty list."),
     code('''
 print(bool(4), bool("beer"), bool(0), bool(""), bool([]))
 if "beer":
@@ -741,6 +741,8 @@ print(data[data["Quantity"] < 0].groupby("Description").size().sort_values(ascen
 | Analyse | grouped, summed, sorted | `groupby`, `sum`, `nunique`, `sort_values` |
 | Visualise | drew two bar charts | `.plot.barh`, `.plot.bar` |
 
+In class we skipped the cells marked `# AT HOME`: they hold `info`, `describe`, `isna`, the count per country and the chart by month. Run them at home.
+
 **Our four rules**
 
 1. Remove repeated rows first.
@@ -817,7 +819,7 @@ Run its code in the cell below.
 - Best month:
 - What did the AI do with negative quantities, repeated rows and missing customer numbers? Did it tell you?
 
-Then open our cell: it answers the same question in four ways.
+Then run the closed cell below: it answers the same question in four ways.
 """),
     code('''
 #@title Our answer: one question, four answers (open after you tried)
@@ -1070,7 +1072,7 @@ Before you trust code an AI wrote:
 2. **Test it small.** Run it on a tiny table that you can work out by hand.
 3. **Compare it with something you know.** A total from another system, a number from last year, the result of a second method.
 
-**Your answer:** which of the three would have caught the mistake in section 3? And the one in section 1?
+**Your answer:** which of the three would have caught the mistake in section 3? And which would have shown the choices your AI made silently in section 1?
 """),
 ]
 
@@ -1106,10 +1108,11 @@ def build(cells, name):
             last_md = src
         if "«" in src or "@RAW@" in src:
             raise SystemExit(f"unfilled placeholder in {name}: {src[:200]}")
+        cell_id = f"cell-{len(nb.cells):02d}"          # fixed ids: a rebuild without changes gives the same file
         if cell["type"] == "markdown":
-            nb.cells.append(nbformat.v4.new_markdown_cell(src))
+            nb.cells.append(nbformat.v4.new_markdown_cell(src, id=cell_id))
         else:
-            new = nbformat.v4.new_code_cell(src)
+            new = nbformat.v4.new_code_cell(src, id=cell_id)
             if cell.get("form"):
                 new.metadata["cellView"] = "form"
             nb.cells.append(new)

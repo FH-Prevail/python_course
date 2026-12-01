@@ -128,7 +128,28 @@ def header(n, intro):
 | `# CHECK` | what you should see when the cell has run |
 | **Your turn**, **Task** | a small task; write your code in the empty cell below it |
 | **Our answer** | a closed cell with our code: click **Show code** after you tried; if your own code worked, you can skip it |
-| `# AT HOME`, *(at home)* | practice for after the session; in class we skip it |
+| **At home** | the last part of the notebook, its cells marked `# AT HOME`: practice for after the session |
+""")
+
+
+# Everything we skip in class sits in the last part of each notebook, after this heading.
+HOME_INTRO = {
+    1: "Everything we skipped in class, in the order of the sections above: more on each building block, clean code, "
+       "and Your turn 2, 4 and 5.",
+    2: "Everything we skipped in class, in the order of the sections above: the whole table explored, the returns and "
+       "the guests counted, the chart by month, and tasks A and B.",
+    3: "Sections 4 to 6: an AI writes code you could not write yet (k-means for customer groups and for a picture), "
+       "and an AI explains code to you.",
+}
+
+
+def home(n):
+    return md(f"""
+# At home: practice after the session
+
+{HOME_INTRO[n]}
+
+These cells use the names and tables of the class part. Run the notebook from the top first: click into the next cell, then **Runtime, Run before**.
 """)
 
 
@@ -175,17 +196,8 @@ print(product, "x", quantity, "=", round(total, 2))
 '''),
     md("""
 The first line shows `26.700000000000003`. Nothing is broken: a computer stores decimals in binary and cannot hit every decimal exactly. `round(total, 2)` rounds to two decimals, here to cents.
-
-*(at home)* Python is **dynamically typed**: the type belongs to the value, not to the name. The same name can hold a number now and a text later.
 """),
-    code('''
-x = 5
-print(x, type(x))
-x = "John"
-print(x, type(x))
-# CHECK: John <class 'str'>
-'''),
-    md("**Your turn 1** *(in class)*. A customer buys 4 Moka Pots at 29.90 euro each. Make two variables and print the total."),
+    md("**Your turn 1**. A customer buys 4 Moka Pots at 29.90 euro each. Make two variables and print the total."),
     code("# your code here\n"),
     code('''
 #@title Our answer (open after you tried)
@@ -209,40 +221,6 @@ print(data[2:4])    # a slice: from position 2 up to, but not including, positio
 print(len(data))    # how many items
 # CHECK: 1, john, 10, [3, 'john'], 6
 '''),
-    md("*(at home)* You can index and slice a **string** (text) like a list. It also brings its own tools, which you call with a dot. Unlike a list, a string cannot be changed in place: `name.upper()` gives you a new string and leaves `name` as it was."),
-    code('''
-name = "hello my name is Sina"
-
-print(name[0])
-print(name[9:13])
-print(name.upper())
-print(name.title())
-print(name.split())     # a list of the words
-print(len(name))
-# CHECK: 21
-'''),
-    code('''
-prices = [24.90, 8.90, 12.90]
-prices.append(3.90)                 # add an item at the end
-print(prices)
-print("cheapest:", min(prices), " dearest:", max(prices), " sum:", round(sum(prices), 2))
-print(sorted(prices))
-# CHECK: cheapest: 3.9  dearest: 24.9  sum: 50.6
-'''),
-    md("*(at home)* A **dictionary** looks a value up by its name (the key) instead of its position. One order line could look like this:"),
-    code('''
-order_line = {"product": "Moka Pot", "quantity": 2, "unit_price": 29.90}
-print(order_line["product"], order_line["quantity"] * order_line["unit_price"])
-# CHECK: Moka Pot 59.8
-'''),
-    md("**Your turn 2** *(at home)*. Print the last four characters of `name`. Then print the two middle prices of `sorted(prices)`."),
-    code("# your code here\n"),
-    code('''
-#@title Our answer (open after you tried)
-print(name[-4:])
-print(sorted(prices)[1:3])
-# CHECK: Sina and [8.9, 12.9]
-''', form=True),
     md("""
 ## 3. Conditions
 
@@ -258,23 +236,7 @@ else:
     print("x is less than 5")
 # CHECK: x is greater than 5
 '''),
-    md("*(at home)* For Python almost everything counts as true. Only \"nothing\" counts as false: `0`, an empty text, an empty list."),
-    code('''
-print(bool(4), bool("beer"), bool(0), bool(""), bool([]))
-if "beer":
-    print("nice")
-# CHECK: True True False False False
-'''),
-    code('''
-x = 19
-y = 4
-if x > 10 and y < 3:
-    print("both are true")
-elif x > 10 or y < 3:
-    print("one of them is true")
-# CHECK: one of them is true
-'''),
-    md("**Your turn 3** *(in class)*. In our shop data a negative quantity is a return. Set `quantity = -2` and print `return` for a negative quantity and `sale` otherwise."),
+    md("**Your turn 3**. In our shop data a negative quantity is a return. Set `quantity = -2` and print `return` for a negative quantity and `sale` otherwise."),
     code("# your code here\n"),
     code('''
 #@title Our answer (open after you tried)
@@ -288,18 +250,12 @@ else:
     md("""
 ## 4. Loops
 
-A loop repeats lines. `for` takes the items of a list one after the other; `while` repeats as long as a condition is true.
+A loop repeats lines. `for` takes the items of a list one after the other.
 """),
     code('''
 my_list = [1, 2, 3, 4]
 for i in my_list:
     print(i)
-'''),
-    code('''
-x = 0
-while x < 5:
-    print(x)
-    x += 1          # short for x = x + 1; without this line the loop would never end
 '''),
     code('''
 quantities = [2, 1, -1, 4]          # four order lines; one is a return
@@ -309,35 +265,11 @@ for q in quantities:
 print("units after returns:", units)
 # CHECK: units after returns: 6
 '''),
-    code('''
-for i in range(3):                  # range(3) counts 0, 1, 2
-    print("line", i, "has quantity", quantities[i])
-'''),
-    md("**Your turn 4** *(at home)*. Count the returns in `quantities` with a loop and an `if`."),
-    code("# your code here\n"),
-    code('''
-#@title Our answer (open after you tried)
-returns = 0
-for q in quantities:
-    if q < 0:
-        returns += 1
-print("returns:", returns)
-# CHECK: returns: 1
-''', form=True),
     md("""
 ## 5. Functions
 
-A function is a small machine: values go in, a result comes out. You know this from maths: f(x) = x + x/2 + 10. You write it once with `def` and use it as often as you like.
+A function is a small machine: values go in, a result comes out. You write it once with `def` and use it as often as you like.
 """),
-    code('''
-def my_function(x):
-    result = x + (x / 2) + 10
-    return result
-
-print(my_function(5))
-print(my_function(20))
-# CHECK: 17.5 and 40.0
-'''),
     code('''
 def line_total(quantity, unit_price):
     """The value of one order line in euro."""
@@ -347,44 +279,8 @@ print(line_total(3, 8.90))
 print(line_total(-1, 29.90))        # a return has a negative value
 # CHECK: 26.7 and -29.9
 '''),
-    md("**Your turn 5** *(at home)*. Write a function `price_after_discount(price, percent)` that returns the price after a discount, rounded to cents. Test it with 49.90 euro and 10 percent."),
-    code("# your code here\n"),
-    code('''
-#@title Our answer (open after you tried)
-def price_after_discount(price, percent):
-    """The price in euro after a discount given in percent."""
-    return round(price * (1 - percent / 100), 2)
-
-print(price_after_discount(49.90, 10))
-# CHECK: 44.91
-''', form=True),
     md("""
-## 6. Clean code *(at home)*
-
-Code is read far more often than it is written, by you in three months and by the AI you ask for help. Both cells below do the same. Which one would you rather find?
-"""),
-    code('''
-num = 3.14
-r = 3
-ms = r * r * num
-print(round(ms, 2))
-'''),
-    code('''
-pi = 3.14
-radius = 3
-area = pi * radius * radius         # area of a circle
-print(round(area, 2))
-# CHECK: 28.26
-'''),
-    md("""
-Three habits from [PEP 8](https://peps.python.org/pep-0008/), the style guide of Python:
-
-- **Names that say what the value is**, in lowercase with underscores: `surface_area = 10`.
-- **Spaces** around operators and after commas: `scores = [1, 2, 3, 4]`.
-- **A comment** where the code is not obvious.
-"""),
-    md("""
-## 7. Put it together: one order
+## 6. Put it together: one order
 
 *In class we run this section together on the screen.*
 
@@ -423,19 +319,10 @@ print("Order total:", round(total, 2))
 In notebook 2 the library pandas does exactly this for «data.rows_raw» order lines, in one line and without a loop.
 """),
     md("""
-## 8. Libraries, and what to do with an error
+## 7. Libraries, and what to do with an error
 
 A **library** is ready-made code that you bring in with `import`. Python ships with many (the standard library); thousands more, such as pandas, are installed with `pip install pandas`. Colab has the common ones installed already.
-"""),
-    code('''
-import math
-print(math.sqrt(16))
 
-import random
-print(random.choice(["coffee", "tea"]))
-# CHECK: 4.0
-'''),
-    md("""
 **Errors are normal.** Read the **last line** first: it names the kind of error and the reason.
 
 ```
@@ -454,6 +341,171 @@ In Colab the buttons **Explain error** and **Fix error** appear under an error. 
 | Loop | `for q in quantities:` repeats |
 | Function | `def line_total(quantity, unit_price):` packs steps you reuse |
 """),
+]
+
+NB1_HOME = [
+    md("""
+## More on section 1: variables
+
+Python is **dynamically typed**: the type belongs to the value, not to the name. The same name can hold a number now and a text later.
+"""),
+    code('''
+x = 5
+print(x, type(x))
+x = "John"
+print(x, type(x))
+# CHECK: John <class 'str'>
+'''),
+    md("""
+## More on section 2: strings, lists and dictionaries
+
+You can index and slice a **string** (text) like a list. It also brings its own tools, which you call with a dot. Unlike a list, a string cannot be changed in place: `name.upper()` gives you a new string and leaves `name` as it was.
+"""),
+    code('''
+name = "hello my name is Sina"
+
+print(name[0])
+print(name[9:13])
+print(name.upper())
+print(name.title())
+print(name.split())     # a list of the words
+print(len(name))
+# CHECK: 21
+'''),
+    md("A list has tools of its own too, and `min`, `max`, `sum` and `sorted` work on a whole list:"),
+    code('''
+prices = [24.90, 8.90, 12.90]
+prices.append(3.90)                 # add an item at the end
+print(prices)
+print("cheapest:", min(prices), " dearest:", max(prices), " sum:", round(sum(prices), 2))
+print(sorted(prices))
+# CHECK: cheapest: 3.9  dearest: 24.9  sum: 50.6
+'''),
+    md("A **dictionary** looks a value up by its name (the key) instead of its position. One order line could look like this:"),
+    code('''
+order_line = {"product": "Moka Pot", "quantity": 2, "unit_price": 29.90}
+print(order_line["product"], order_line["quantity"] * order_line["unit_price"])
+# CHECK: Moka Pot 59.8
+'''),
+    md("**Your turn 2**. Print the last four characters of `name`. Then print the two middle prices of `sorted(prices)`."),
+    code("# your code here\n"),
+    code('''
+#@title Our answer (open after you tried)
+print(name[-4:])
+print(sorted(prices)[1:3])
+# CHECK: Sina and [8.9, 12.9]
+''', form=True),
+    md("""
+## More on section 3: conditions
+
+For Python almost everything counts as true. Only "nothing" counts as false: `0`, an empty text, an empty list.
+"""),
+    code('''
+print(bool(4), bool("beer"), bool(0), bool(""), bool([]))
+if "beer":
+    print("nice")
+# CHECK: True True False False False
+'''),
+    md("`and` needs both conditions to be true, `or` only one of them:"),
+    code('''
+x = 19
+y = 4
+if x > 10 and y < 3:
+    print("both are true")
+elif x > 10 or y < 3:
+    print("one of them is true")
+# CHECK: one of them is true
+'''),
+    md("""
+## More on section 4: loops
+
+`while` is the other kind of loop: it repeats as long as a condition is true.
+"""),
+    code('''
+x = 0
+while x < 5:
+    print(x)
+    x += 1          # short for x = x + 1; without this line the loop would never end
+'''),
+    md("`range(3)` counts 0, 1, 2: handy when you need the position of an item. `quantities` comes from section 4."),
+    code('''
+for i in range(3):                  # range(3) counts 0, 1, 2
+    print("line", i, "has quantity", quantities[i])
+'''),
+    md("**Your turn 4**. Count the returns in `quantities` with a loop and an `if`."),
+    code("# your code here\n"),
+    code('''
+#@title Our answer (open after you tried)
+returns = 0
+for q in quantities:
+    if q < 0:
+        returns += 1
+print("returns:", returns)
+# CHECK: returns: 1
+''', form=True),
+    md("""
+## More on section 5: functions
+
+You know functions from maths: f(x) = x + x/2 + 10. In Python it looks like this:
+"""),
+    code('''
+def my_function(x):
+    result = x + (x / 2) + 10
+    return result
+
+print(my_function(5))
+print(my_function(20))
+# CHECK: 17.5 and 40.0
+'''),
+    md("**Your turn 5**. Write a function `price_after_discount(price, percent)` that returns the price after a discount, rounded to cents. Test it with 49.90 euro and 10 percent."),
+    code("# your code here\n"),
+    code('''
+#@title Our answer (open after you tried)
+def price_after_discount(price, percent):
+    """The price in euro after a discount given in percent."""
+    return round(price * (1 - percent / 100), 2)
+
+print(price_after_discount(49.90, 10))
+# CHECK: 44.91
+''', form=True),
+    md("""
+## Clean code
+
+Code is read far more often than it is written, by you in three months and by the AI you ask for help. Both cells below do the same. Which one would you rather find?
+"""),
+    code('''
+num = 3.14
+r = 3
+ms = r * r * num
+print(round(ms, 2))
+'''),
+    code('''
+pi = 3.14
+radius = 3
+area = pi * radius * radius         # area of a circle
+print(round(area, 2))
+# CHECK: 28.26
+'''),
+    md("""
+Three habits from [PEP 8](https://peps.python.org/pep-0008/), the style guide of Python:
+
+- **Names that say what the value is**, in lowercase with underscores: `surface_area = 10`.
+- **Spaces** around operators and after commas: `scores = [1, 2, 3, 4]`.
+- **A comment** where the code is not obvious.
+"""),
+    md("""
+## More on section 7: two libraries
+
+`math` and `random` come with Python: you only import them.
+"""),
+    code('''
+import math
+print(math.sqrt(16))
+
+import random
+print(random.choice(["coffee", "tea"]))
+# CHECK: 4.0
+'''),
 ]
 
 # ============================================================================================ notebook 2
@@ -524,33 +576,13 @@ One row is one **order line**: one product on one invoice.
 | `CustomerID` | the customer number |
 | `Country` | where the customer lives |
 """),
-    code('''
-data.info()         # the columns, how many values each has, and their types
-'''),
     md("""
-Two things that `info()` shows:
+Two more tools look at the whole table at once, `info()` and `describe()`; you run them at home, in the last part of this notebook. They show three things we come back to in section 3:
 
 - `CustomerID` has fewer values than the table has rows: some are **missing**.
 - `InvoiceDate` is text for pandas, not a date yet.
+- The smallest `Quantity` is **«data.quantity_min»** and the largest **«data.quantity_max»**. A negative quantity, and six thousand units on one line?
 """),
-    code('''
-data.describe()     # count, mean, smallest and largest value of every number column
-'''),
-    md("""
-`describe()` shows that the smallest `Quantity` is **«data.quantity_min»** and the largest **«data.quantity_max»**. A negative quantity, and six thousand units on one line? We come back to both.
-
-### A DataFrame in three moves
-
-Pick **a column** with its name in square brackets, pick **rows** with a condition, and combine both.
-"""),
-    code('''
-print(data["Country"].value_counts())               # one column, its values counted
-
-austria = data[data["Country"] == "Austria"]        # only the rows where the condition is true
-print(len(austria), "rows from Austria")
-print(data["Description"].nunique(), "different products")
-# CHECK: «data.austria_rows_raw» rows from Austria and «data.products» different products
-'''),
     md("""
 ## 3. Clean: three decisions
 
@@ -581,14 +613,9 @@ data["Month"] = data["InvoiceDate"].dt.month                # a new column: 1 fo
 print(data["InvoiceDate"].min(), "to", data["InvoiceDate"].max())
 # CHECK: «data.first_day» to «data.last_day»
 '''),
-    md("### 3.3 Returns"),
-    code('''
-returns = data[data["Quantity"] < 0]
-print(len(returns), "rows with a negative quantity")
-returns.head()
-# CHECK: «data.return_rows» rows with a negative quantity
-'''),
     md("""
+### 3.3 Returns
+
 A negative quantity is a **return**: the customer sent something back or cancelled an order. Returns are booked on an invoice of their own, and its number starts with `C`. Now the two extreme rows:
 """),
     code('''
@@ -608,14 +635,9 @@ orders = data[~is_return_invoice]                   # ~ means "not": all rows th
 print(orders["InvoiceNo"].nunique(), "orders")      # .nunique() counts different values
 # CHECK: «data.orders» orders
 '''),
-    md("### 3.4 Missing customer numbers"),
-    code('''
-no_id = data[data["CustomerID"].isna()]             # .isna() is True where a value is missing
-guest_orders = no_id[~no_id["InvoiceNo"].str.startswith("C")]["InvoiceNo"].nunique()
-print(len(no_id), "rows without CustomerID, in", guest_orders, "orders")
-# CHECK: «data.no_customer_rows» rows without CustomerID, in «data.guest_orders» orders
-'''),
     md("""
+### 3.4 Missing customer numbers
+
 Rows without a CustomerID are **guests**: people who bought without an account. Many tutorials delete such rows with `dropna()`. Here that would delete «data.guest_orders» real orders, «data.guest_orders_share» % of all orders.
 
 > **Rule 4: rows without CustomerID stay in. Leave them out only for questions about customers.**
@@ -662,13 +684,6 @@ print(by_month.round(0))
 print("Best month:", by_month.idxmax(), " revenue:", round(by_month.max(), 2))
 # CHECK: Best month: «months.best.number»  revenue: «months.best.revenue»
 '''),
-    code('''
-by_month.plot.bar(color="#004B96", figsize=(8, 3.5))
-plt.title("Revenue by month, 2025")
-plt.xlabel("month")
-plt.ylabel("euro, after returns")
-plt.show()
-'''),
     md("### 5.3 Where do we sell?"),
     code('''
 countries = pd.DataFrame({
@@ -684,26 +699,9 @@ Two different winners: most orders come from Austria, but an order from Switzerl
 
 ## 6. Your turn
 
-Three short tasks. Copy a cell from above, change it, and compare with the `# CHECK` line in our answer.
+**Task C**. What if we had deleted the returns? The first line below makes a table `no_returns` with only the rows where `Quantity` is greater than 0. Which product sells best now, and which month is the best? Predict first, then copy the two calculations and run.
 
-**Task A** *(at home)*. Which product brings the most **revenue**? (Section 5.1 counts units.)
-"""),
-    code("# your code here\n"),
-    code('''
-#@title Our answer to task A (open after you tried)
-revenue_by_product = data.groupby("Description")["Revenue"].sum().sort_values(ascending=False)
-print(revenue_by_product.head(3).round(2))
-# CHECK: «products.best_by_revenue.product» with «products.best_by_revenue.revenue» euro
-''', form=True),
-    md("**Task B** *(at home)*. Which month is the weakest, and what is its revenue?"),
-    code("# your code here\n"),
-    code('''
-#@title Our answer to task B (open after you tried)
-print("Weakest month:", by_month.idxmin(), " revenue:", round(by_month.min(), 2))
-# CHECK: Weakest month: «months.worst.number»  revenue: «months.worst.revenue»
-''', form=True),
-    md("""
-**Task C** *(in class)*. What if we had deleted the returns? The first line below makes a table `no_returns` with only the rows where `Quantity` is greater than 0. Which product sells best now, and which month is the best? Predict first, then copy the two calculations and run.
+Tasks A and B are in the part **At home** at the end of this notebook.
 """),
     code('''
 no_returns = data[data["Quantity"] > 0]      # the table without the returns
@@ -720,15 +718,7 @@ print("Best month:", no_returns.groupby("Month")["Revenue"].sum().idxmax())
 ''', form=True),
     md("""
 One deleted kind of row, and both answers change: «choices.1.best_product» becomes the best seller, only because the cancelled order of «cancelled.quantity» packs still counts as a sale, and the best month moves from December to November. Remember this in notebook 3, when an AI cleans the data for you.
-
-**If you have time** *(at home)*. Which product comes back most often? Count the return rows per product.
 """),
-    code("# your code here\n"),
-    code('''
-#@title Our answer (open after you tried)
-print(data[data["Quantity"] < 0].groupby("Description").size().sort_values(ascending=False).head(3))
-# CHECK: «products.most_return_lines.product» «products.most_return_lines.lines»
-''', form=True),
     md("""
 ## 7. Summary
 
@@ -741,7 +731,7 @@ print(data[data["Quantity"] < 0].groupby("Description").size().sort_values(ascen
 | Analyse | grouped, summed, sorted | `groupby`, `sum`, `nunique`, `sort_values` |
 | Visualise | drew two bar charts | `.plot.barh`, `.plot.bar` |
 
-In class we skipped the cells marked `# AT HOME`: they hold `info`, `describe`, `isna`, the count per country and the chart by month. Run them at home.
+The part **At home** below holds what we skipped in class: `info` and `describe`, the count per country, the returns and the guests counted, the chart by month, and tasks A and B.
 
 **Our four rules**
 
@@ -754,6 +744,94 @@ In notebook 3 an AI writes this kind of code for you. You now know what it has t
 """),
 ]
 
+NB2_HOME = [
+    md("""
+## More on section 2: explore the whole table
+
+`info()` lists the columns, how many values each has, and their types. `describe()` gives the count, the mean, and the smallest and largest value of every number column. Both run on `raw`, the export as it came, because `data` is cleaned by now.
+"""),
+    code('''
+raw.info()          # the columns, how many values each has, and their types
+'''),
+    code('''
+raw.describe()      # count, mean, smallest and largest value of every number column
+'''),
+    md("""
+### A DataFrame in three moves
+
+Pick **a column** with its name in square brackets, pick **rows** with a condition, and combine both.
+"""),
+    code('''
+print(raw["Country"].value_counts())                # one column, its values counted
+
+austria = raw[raw["Country"] == "Austria"]          # only the rows where the condition is true
+print(len(austria), "rows from Austria")
+print(raw["Description"].nunique(), "different products")
+# CHECK: «data.austria_rows_raw» rows from Austria and «data.products» different products
+'''),
+    md("""
+## More on section 3: returns and guests in numbers
+
+How many returns and how many rows without a customer number are left after rule 1:
+"""),
+    code('''
+returns = data[data["Quantity"] < 0]
+print(len(returns), "rows with a negative quantity")
+returns.head()
+# CHECK: «data.return_rows» rows with a negative quantity
+'''),
+    code('''
+no_id = data[data["CustomerID"].isna()]             # .isna() is True where a value is missing
+guest_orders = no_id[~no_id["InvoiceNo"].str.startswith("C")]["InvoiceNo"].nunique()
+print(len(no_id), "rows without CustomerID, in", guest_orders, "orders")
+# CHECK: «data.no_customer_rows» rows without CustomerID, in «data.guest_orders» orders
+'''),
+    md("""
+## More on section 5: revenue by month as a chart
+"""),
+    code('''
+by_month = data.groupby("Month")["Revenue"].sum()   # as in section 5.2, in case task C changed it
+by_month.plot.bar(color="#004B96", figsize=(8, 3.5))
+plt.title("Revenue by month, 2025")
+plt.xlabel("month")
+plt.ylabel("euro, after returns")
+plt.show()
+'''),
+    md("""
+## Tasks A and B
+
+Copy a cell from above, change it, and compare with the `# CHECK` line in our answer.
+
+**Task A**. Which product brings the most **revenue**? (Section 5.1 counts units.)
+"""),
+    code("# your code here\n"),
+    code('''
+#@title Our answer to task A (open after you tried)
+revenue_by_product = data.groupby("Description")["Revenue"].sum().sort_values(ascending=False)
+print(revenue_by_product.head(3).round(2))
+# CHECK: «products.best_by_revenue.product» with «products.best_by_revenue.revenue» euro
+''', form=True),
+    md("**Task B**. Which month is the weakest, and what is its revenue?"),
+    code("# your code here\n"),
+    code('''
+#@title Our answer to task B (open after you tried)
+by_month = data.groupby("Month")["Revenue"].sum()
+print("Weakest month:", by_month.idxmin(), " revenue:", round(by_month.min(), 2))
+# CHECK: Weakest month: «months.worst.number»  revenue: «months.worst.revenue»
+''', form=True),
+    md("""
+## If you have time
+
+Which product comes back most often? Count the return rows per product.
+"""),
+    code("# your code here\n"),
+    code('''
+#@title Our answer (open after you tried)
+print(data[data["Quantity"] < 0].groupby("Description").size().sort_values(ascending=False).head(3))
+# CHECK: «products.most_return_lines.product» «products.most_return_lines.lines»
+''', form=True),
+]
+
 # ============================================================================================ notebook 3
 NB3 = [
     header(3, """
@@ -761,7 +839,7 @@ NB3 = [
 
 Each section has a prompt to copy, an empty cell for the code your AI writes, and a closed cell with our answer and its `# CHECK` numbers.
 
-**In class:** sections 1 to 3 and 7. **At home:** sections 4 to 6.
+**In class:** sections 1 to 3 and *Your three checks*. **At home:** sections 4 to 6, in the last part of the notebook.
 
 This notebook starts fresh: its first cell loads the export again and applies our four rules, so you do not need notebook 2 open. The prompts ask the AI to leave the tables `raw`, `data` and `orders` unchanged. If its code changes them by mistake, nothing is lost: the line `raw, data, orders = fresh_tables()` at the top of the prepared cells builds them again from the untouched export. Keep that line.
 """),
@@ -911,7 +989,21 @@ print((revenue / n_orders).sort_values(ascending=False).round(2))
 # CHECK: «bug.country» «bug.right_top»
 ''', form=True),
     md("""
-## 4. Beyond what you can write yet: customer groups *(at home)*
+## Your three checks
+
+Before you trust code an AI wrote:
+
+1. **Read it.** Which rows did it delete, which did it keep? Ask it to explain every line you cannot read.
+2. **Test it small.** Run it on a tiny table that you can work out by hand.
+3. **Compare it with something you know.** A total from another system, a number from last year, the result of a second method.
+
+**Your answer:** which of the three would have caught the mistake in section 3? And which would have shown the choices your AI made silently in section 1?
+"""),
+]
+
+NB3_HOME = [
+    md("""
+## 4. Beyond what you can write yet: customer groups
 
 An AI can also write code you could not write yourself yet. That is its biggest gift and its biggest risk: you still have to judge the result.
 
@@ -1022,7 +1114,7 @@ plt.show()
 **Why the scaling sentence matters.** k-means measures distances. `orders` runs from «customers.orders_min» to «customers.orders_max», `value_per_order` from about «customers.value_min_eur» to «customers.value_max_eur» euro, so without scaling a difference of 25 orders counts as little as a difference of 25 euro, and the groups become mere bands of order value: a regular with 12 orders a year lands in the same group as a one-time buyer. Scaling puts both columns on the same footing. An AI will not always do it unasked, and the code runs either way.
 """),
     md(f"""
-## 5. K-means in another world *(at home)*
+## 5. K-means in another world
 
 The same method can reduce a picture to a few colours: it finds the 8 colours that represent all pixels best. This is the idea behind one kind of picture compression: a file that stores 8 colours instead of thousands can be much smaller. Our code only changes the colours; it does not save a file. Here you can check the result **with your eyes**, which is why this kind of task suits "vibe coding" so well.
 
@@ -1052,7 +1144,7 @@ print("colours after k-means:", len(np.unique(small.reshape(-1, 3), axis=0)))
 # CHECK: colours after k-means: 8
 ''', form=True),
     md("""
-## 6. Let the AI teach you *(at home)*
+## 6. Let the AI teach you
 
 The best use of an AI while you learn is not "write it for me" but "explain it to me". Pick one line from this notebook that you do not fully understand, for example:
 
@@ -1063,49 +1155,25 @@ orders.groupby("Country")["InvoiceNo"].nunique()
 **Ask your AI:** *"Explain this line to a beginner, part by part, with a tiny example table."* In Colab you can also select a cell and choose **Explain code**.
 
 **Your answer:** the line in your own words.
-
-## 7. Your three checks
-
-Before you trust code an AI wrote:
-
-1. **Read it.** Which rows did it delete, which did it keep? Ask it to explain every line you cannot read.
-2. **Test it small.** Run it on a tiny table that you can work out by hand.
-3. **Compare it with something you know.** A total from another system, a number from last year, the result of a second method.
-
-**Your answer:** which of the three would have caught the mistake in section 3? And which would have shown the choices your AI made silently in section 1?
 """),
 ]
 
 
-# Code cells we skip in class, by their first line; build() puts "# AT HOME" above them.
-AT_HOME = {
-    "1_python_basics.ipynb": ["x = 5", 'name = "hello my name is Sina"', "prices = [24.90", "order_line = {", "print(bool(4)",
-                              "x = 19", "x = 0", "for i in range(3)", "def my_function(x)", "num = 3.14", "pi = 3.14",
-                              "import math"],
-    "2_analyse_the_shop.ipynb": ["data.info()", "data.describe()", 'print(data["Country"].value_counts())',
-                                 'returns = data[data["Quantity"] < 0]', 'no_id = data[data["CustomerID"].isna()]',
-                                 "by_month.plot.bar("],
-    "3_ai_writes_the_code.ipynb": [],
-}
-
-
-def build(cells, name):
+def build(n, cells, home_cells):
+    """The class part runs straight through; everything for home follows after the heading of home(n),
+    and its code cells (not the closed answers) start with # AT HOME."""
+    name = NAMES[n]
     nb = nbformat.v4.new_notebook()
     nb.metadata = {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                    "language_info": {"name": "python"},
                    "colab": {"name": name, "provenance": [], "toc_visible": True}}
-    matched, last_md = [], ""
-    for cell in cells:
+    parts = [("class", c) for c in cells] + [("home", home(n))] + [("home", c) for c in home_cells]
+    for part, cell in parts:
         src = fill(cell["src"])
-        if cell["type"] == "code" and not cell.get("form"):
-            hits = [prefix for prefix in AT_HOME[name] if src.startswith(prefix)]
-            if hits:
-                src = "# AT HOME\n" + src
-                matched += hits
-            elif src.startswith("# your code here") and "*(at home)*" in last_md:
-                src = "# AT HOME: " + src.lstrip("# ")
-        if cell["type"] == "markdown":
-            last_md = src
+        if part == "class" and ("(at home)" in src or src.startswith("# AT HOME")):
+            raise SystemExit(f"{name}: at-home material in the class part; move it to the part At home: {src[:150]}")
+        if part == "home" and cell["type"] == "code" and not cell.get("form"):
+            src = "# AT HOME: " + src.lstrip("# ") if src.startswith("# your code here") else "# AT HOME\n" + src
         if "«" in src or "@RAW@" in src:
             raise SystemExit(f"unfilled placeholder in {name}: {src[:200]}")
         cell_id = f"cell-{len(nb.cells):02d}"          # fixed ids: a rebuild without changes gives the same file
@@ -1116,20 +1184,18 @@ def build(cells, name):
             if cell.get("form"):
                 new.metadata["cellView"] = "form"
             nb.cells.append(new)
-    if sorted(matched) != sorted(AT_HOME[name]):
-        raise SystemExit(f"{name}: these first lines in AT_HOME match no cell, or more than one: "
-                         f"{sorted(set(AT_HOME[name]) ^ set(matched)) or matched}")
     nbformat.validate(nb)
     out = ROOT / "notebooks" / name
     out.parent.mkdir(exist_ok=True)
-    nbformat.write(nb, out)
+    text = nbformat.writes(nb)
+    out.write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8", newline="\n")   # LF on Windows too
     return len(nb.cells)
 
 
 def main():
-    for n, cells in ((1, NB1), (2, NB2), (3, NB3)):
-        count = build(cells, NAMES[n])
-        print(f"notebooks/{NAMES[n]}: {count} cells")
+    for n, cells, home_cells in ((1, NB1, NB1_HOME), (2, NB2, NB2_HOME), (3, NB3, NB3_HOME)):
+        count = build(n, cells, home_cells)
+        print(f"notebooks/{NAMES[n]}: {count} cells, {len(home_cells) + 1} of them in the part At home")
 
 
 if __name__ == "__main__":

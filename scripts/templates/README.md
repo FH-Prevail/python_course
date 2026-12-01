@@ -24,7 +24,7 @@ If a button does not open, copy the address: «COLAB1», «COLAB2», «COLAB3».
 
 **Keep your work:** in Colab choose **File, Save a copy in Drive** before you change anything.
 
-**How the notebooks work:** run a cell with **Shift + Enter** and compare what you see with its `# CHECK` line. A **Your turn** is a small task; the closed **Our answer** cell below it shows our code after you tried. Cells that start with `# AT HOME`, and tasks and sections marked *(at home)*, are skipped in class: they are your practice afterwards.
+**How the notebooks work:** run a cell with **Shift + Enter** and compare what you see with its `# CHECK` line. A **Your turn** is a small task; the closed **Our answer** cell below it shows our code after you tried. Everything we skip in class sits in the last part of each notebook, **At home**, with its cells marked `# AT HOME`: that is your practice afterwards.
 
 ## The data
 

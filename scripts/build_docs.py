@@ -68,7 +68,7 @@ def main() -> None:
             raise SystemExit(f"unfilled placeholder in {target}: {re.findall(r'«[^»]+»', text)[:3]}")
         out = ROOT / target
         out.parent.mkdir(exist_ok=True)
-        out.write_text(text, encoding="utf-8")
+        out.write_text(text, encoding="utf-8", newline="\n")       # LF on Windows too
         print("wrote", target)
 
 

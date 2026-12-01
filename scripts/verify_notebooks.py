@@ -7,8 +7,8 @@ Each notebook runs in a fresh temporary folder, as in a new Colab session. Witho
 a small local web server serves this folder and stands in for raw.githubusercontent.com, so
 the notebooks run unchanged.
 
-Each notebook is also run along its in-class route alone (no # AT HOME cells, no sections marked
-(at home), no closed answer cells), to show that the 90-minute route works without the rest.
+Each notebook is also run along its in-class route alone (everything before its last part "At home",
+without the closed answer cells), to show that the 90-minute route works without the rest.
 
 A CHECK line passes when every number in it appears in the cell's output with the same sign
 and the exact value, or, for a line without numbers, when its text appears there. A cell that raises an error or prints a
@@ -103,11 +103,17 @@ def numbers(text: str) -> list[str]:
 
 
 def output_text(cell) -> str:
-    parts = []
+    parts, last_stream = [], None
     for out in cell.get("outputs", []):
         if out.get("output_type") == "stream":
-            parts.append(out.get("text", ""))
-        elif out.get("output_type") in ("execute_result", "display_data"):
+            if out.get("name") == last_stream:          # one print can arrive in pieces (seen on Windows):
+                parts[-1] += out.get("text", "")        # join them as Jupyter shows them
+            else:
+                parts.append(out.get("text", ""))
+            last_stream = out.get("name")
+            continue
+        last_stream = None
+        if out.get("output_type") in ("execute_result", "display_data"):
             parts.append(out.get("data", {}).get("text/plain", ""))
         elif out.get("output_type") == "error":
             parts.append("\n".join(out.get("traceback", [])))
@@ -218,19 +224,17 @@ def run_repair(base: str) -> list[str]:
 
 
 def run_route(name: str, base: str) -> list[str]:
-    """Only the in-class route of a notebook: no cell marked # AT HOME, no section marked (at home), no closed
-    answer cell. Every remaining cell must run, and every CHECK line in it must hold."""
+    """Only the in-class route of a notebook: everything before its last part "At home", without the closed
+    answer cells. No # AT HOME cell may come before that part. Every remaining cell must run, and every CHECK
+    line in it must hold."""
     nb = nbformat.read(ROOT / "notebooks" / name, as_version=4)
-    keep, at_home_section = [], False
-    for cell in nb.cells:
-        if cell.cell_type == "markdown" and cell.source.lstrip().startswith("## "):
-            at_home_section = "(at home)" in cell.source.splitlines()[0]
-        if at_home_section:
-            continue
-        if cell.cell_type == "code" and (cell.source.startswith("# AT HOME")
-                                         or cell.metadata.get("cellView") == "form"):
-            continue
-        keep.append(cell)
+    start = [i for i, c in enumerate(nb.cells) if c.cell_type == "markdown" and c.source.startswith("# At home")]
+    if len(start) != 1:
+        return [f"expected one heading '# At home', found {len(start)}"]
+    early = [i for i, c in enumerate(nb.cells[:start[0]]) if c.cell_type == "code" and c.source.startswith("# AT HOME")]
+    if early:
+        return [f"cells marked # AT HOME before the part At home: {early}"]
+    keep = [c for c in nb.cells[:start[0]] if not (c.cell_type == "code" and c.metadata.get("cellView") == "form")]
     dropped = len(nb.cells) - len(keep)
     nb.cells = keep
     nb = execute(nb, base)

@@ -34,7 +34,7 @@ The notebooks find three things, and each one leads to a rule.
 |---|---|---|
 | **Repeated rows**: every row of 17 March and 18 March 2025 is in the file twice, because the export ran twice for these days | 118 rows | 1. Remove repeated rows first. |
 | **Returns**: rows with a negative `Quantity` on an invoice that starts with `C`. One guest ordered 6,000 packs of Chocolate Beans 150 g on 2025-11-12 and cancelled the order on 2025-11-14 | 448 rows | 2. A row with a negative Quantity is a return. Returns stay in: units and revenue count after returns. 3. An order is an invoice whose number does not start with C. |
-| **Guests**: rows without `CustomerID` | 1,267 rows in 521 orders | 4. Rows without CustomerID stay in. Leave them out only for questions about customers. |
+| **Guests**: rows without `CustomerID` | 1,267 rows (returns included); 521 guest orders | 4. Rows without CustomerID stay in. Leave them out only for questions about customers. |
 
 After rule 1 the table has 19,086 rows. The counts of returns and guest rows above are taken after rule 1; in the raw file they are 452 and 1,277.
 

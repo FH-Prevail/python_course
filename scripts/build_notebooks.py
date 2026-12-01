@@ -163,7 +163,7 @@ if Path("data/orders_2025.csv").exists():        # outside Colab: a data folder 
 # ============================================================================================ notebook 1
 NB1 = [
     header(1, """
-**Part 2 of the session.** Python has five building blocks: variables, lists, conditions, loops and functions. Here you meet each one in a small cell, change it and check your result. Nothing needs to be installed, and you cannot break anything: if something looks odd, run the cells again from the top.
+**Part 1 of the session.** Python has five building blocks: variables, lists, conditions, loops and functions. Here you meet each one in a small cell, change it and check your result. Nothing needs to be installed, and you cannot break anything: if something looks odd, run the cells again from the top.
 """),
     md("## 0. Your first cell"),
     code('''
@@ -280,9 +280,9 @@ print(line_total(-1, 29.90))        # a return has a negative value
 # CHECK: 26.7 and -29.9
 '''),
     md("""
-## 6. Put it together: one order
+## 6. Put it together: three order lines
 
-*In class we run this section together on the screen.*
+*Run this combined example at home.*
 
 Here all five building blocks work together: variables, a list, a loop, a condition and the function `line_total` from section 5.
 
@@ -294,16 +294,16 @@ description, quantity, unit_price = line        # Python gives them to the three
 print(description, quantity, unit_price)
 # CHECK: Tea Infuser 2 6.9
 '''),
-    md("The loop below does exactly this for every item of the list `order`."),
+    md("The loop below does exactly this for every item of the list `lines`: two sales and a return."),
     code('''
-order = [
+lines = [
     ("Espresso Beans 250 g", 2, 8.90),
     ("Paper Filters 100 pcs", 1, 3.90),
     ("Tea Infuser", -1, 6.90),              # a return
 ]
 
 total = 0
-for description, quantity, unit_price in order:     # each item of the list has three parts
+for description, quantity, unit_price in lines:     # each item of the list has three parts
     value = line_total(quantity, unit_price)
     if quantity < 0:
         kind = "return"
@@ -312,11 +312,11 @@ for description, quantity, unit_price in order:     # each item of the list has 
     print(description, quantity, value, kind)
     total = total + value
 
-print("Order total:", round(total, 2))
-# CHECK: Order total: 14.8
+print("Net total:", round(total, 2))                # the sales minus the return
+# CHECK: Net total: 14.8
 '''),
     md("""
-In notebook 2 the library pandas does exactly this for «data.rows_raw» order lines, in one line and without a loop.
+In notebook 2, pandas calculates the revenue of all «data.rows» cleaned order lines at once, in one line and without a loop.
 """),
     md("""
 ## 7. Libraries, and what to do with an error
@@ -511,7 +511,7 @@ print(random.choice(["coffee", "tea"]))
 # ============================================================================================ notebook 2
 NB2 = [
     header(2, """
-**Part 3 of the session.** You are the new analyst of **Dachs Kaffee & Tee**, an invented online shop for coffee, tea and the gear around them. The owner has three questions about 2025:
+**Part 2 of the session.** You are the new analyst of **Dachs Kaffee & Tee**, an invented online shop for coffee, tea and the gear around them. The owner has three questions about 2025:
 
 > **What sells best? When do we sell? Where do we sell?**
 
@@ -729,9 +729,9 @@ One deleted kind of row, and both answers change: «choices.1.best_product» bec
 | Clean | removed repeats, made dates, decided on returns and guests | `drop_duplicates`, `pd.to_datetime`, `isna` |
 | Transform | added month and revenue | `data["Revenue"] = ...` |
 | Analyse | grouped, summed, sorted | `groupby`, `sum`, `nunique`, `sort_values` |
-| Visualise | drew two bar charts | `.plot.barh`, `.plot.bar` |
+| Visualise | drew the product chart (the chart by month is in the part At home) | `.plot.barh`, `.plot.bar` |
 
-The part **At home** below holds what we skipped in class: `info` and `describe`, the count per country, the returns and the guests counted, the chart by month, and tasks A and B.
+The part **At home** below holds what we skipped in class: `info` and `describe`, the rows per country (`value_counts`), the returns and the guests counted, the chart by month, and tasks A and B.
 
 **Our four rules**
 
@@ -783,8 +783,8 @@ returns.head()
     code('''
 no_id = data[data["CustomerID"].isna()]             # .isna() is True where a value is missing
 guest_orders = no_id[~no_id["InvoiceNo"].str.startswith("C")]["InvoiceNo"].nunique()
-print(len(no_id), "rows without CustomerID, in", guest_orders, "orders")
-# CHECK: «data.no_customer_rows» rows without CustomerID, in «data.guest_orders» orders
+print(len(no_id), "rows without CustomerID (returns included);", guest_orders, "guest orders")
+# CHECK: «data.no_customer_rows» rows without CustomerID (returns included); «data.guest_orders» guest orders
 '''),
     md("""
 ## More on section 5: revenue by month as a chart
@@ -835,11 +835,11 @@ print(data[data["Quantity"] < 0].groupby("Description").size().sort_values(ascen
 # ============================================================================================ notebook 3
 NB3 = [
     header(3, """
-**Part 4 of the session.** In notebook 2 you analysed the shop by hand. Now an AI does the typing. Your job changes: you **say what you mean**, you **read** what comes back, and you **check** it against something you know.
+**Part 3 of the session.** In notebook 2 you analysed the shop by hand. Now an AI does the typing. Your job changes: you **say what you mean**, you **read** what comes back, and you **check** it against something you know.
 
 Each section has a prompt to copy, an empty cell for the code your AI writes, and a closed cell with our answer and its `# CHECK` numbers.
 
-**In class:** sections 1 to 3 and *Your three checks*. **At home:** sections 4 to 6, in the last part of the notebook.
+In class you saw a coding agent answer these questions live; here you do it yourself with the AI you have. **Start with** sections 1 to 3 and *Your three checks*; sections 4 to 6 are in the last part, **At home**. With a coding agent such as GitHub Copilot, use the four rounds in the folder `agent_demo` of the course page instead.
 
 This notebook starts fresh: its first cell loads the export again and applies our four rules, so you do not need notebook 2 open. The prompts ask the AI to leave the tables `raw`, `data` and `orders` unchanged. If its code changes them by mistake, nothing is lost: the line `raw, data, orders = fresh_tables()` at the top of the prepared cells builds them again from the untouched export. Keep that line.
 """),

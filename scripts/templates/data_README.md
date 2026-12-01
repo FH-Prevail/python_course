@@ -34,7 +34,7 @@ The notebooks find three things, and each one leads to a rule.
 |---|---|---|
 | **Repeated rows**: every row of «REPEATED_DAYS» is in the file twice, because the export ran twice for these days | «data.repeated_rows» rows | 1. «RULE1» |
 | **Returns**: rows with a negative `Quantity` on an invoice that starts with `C`. One guest ordered «cancelled.quantity» packs of «cancelled.product» on «cancelled.day» and cancelled the order on «cancelled.back_day» | «data.return_rows» rows | 2. «RULE2» 3. «RULE3» |
-| **Guests**: rows without `CustomerID` | «data.no_customer_rows» rows in «data.guest_orders» orders | 4. «RULE4» |
+| **Guests**: rows without `CustomerID` | «data.no_customer_rows» rows (returns included); «data.guest_orders» guest orders | 4. «RULE4» |
 
 After rule 1 the table has «data.rows» rows. The counts of returns and guest rows above are taken after rule 1; in the raw file they are «data.return_rows_raw» and «data.no_customer_rows_raw».
 

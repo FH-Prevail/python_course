@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_notebooks import EVIDENCE, REPO, RULES, colab, fill  # noqa: E402
 
-CHECKED_DATE = "30 November 2026"       # the day the tool names, offers and sources were last checked
+CHECKED_DATE = "1 December 2026"        # the day the tool names and offers were last checked (sources: 30 November)
 TARGETS = {"README.md": "README.md", "data_README.md": "data/README.md"}
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
           "December"]

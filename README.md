@@ -2,7 +2,7 @@
 
 **Sina Mirshahi · FH OÖ Campus Steyr · 3 December 2026**
 
-Course material for one session of 1 hour 30 minutes for future data analysts who have not programmed before. You meet Python, learn the five building blocks of every program, answer three business questions about an online shop by hand with pandas, and then let an AI write the code and check what it wrote.
+Course material for one session of 1 hour 30 minutes for future data analysts who have not programmed before. In class you see Python read line by line, three business questions about an online shop answered by hand with pandas, and a coding agent, GitHub Copilot, doing the same work while we check what it decides on its own. Everything here is yours to repeat at home.
 
 One invented shop carries the session: **Dachs Kaffee & Tee** sells coffee, tea and the gear around them. Its owner asks: **What sells best? When do we sell? Where do we sell?**
 
@@ -24,7 +24,11 @@ If a button does not open, copy the address: https://colab.research.google.com/g
 
 **Keep your work:** in Colab choose **File, Save a copy in Drive** before you change anything.
 
-**How the notebooks work:** run a cell with **Shift + Enter** and compare what you see with its `# CHECK` line. A **Your turn** is a small task; the closed **Our answer** cell below it shows our code after you tried. Everything we skip in class sits in the last part of each notebook, **At home**, with its cells marked `# AT HOME`: that is your practice afterwards.
+**How the notebooks work:** run a cell with **Shift + Enter** and compare what you see with its `# CHECK` line. A **Your turn** is a small task; the closed **Our answer** cell below it shows our code after you tried. The last part of each notebook, **At home**, with its cells marked `# AT HOME`, is extra practice.
+
+## A coding agent on the shop data
+
+In class GitHub Copilot answered the questions of notebook 2 live: the quick question, the same question with our rules, and a line an AI wrote that runs and is wrong (a fourth round, customer groups with k-means, if there was time). [agent_demo/](agent_demo/README.md) has all four prompts, the files and a check for every round, so you can repeat them with Copilot or any other coding agent. Copilot is free for verified students: see the offers below.
 
 ## The data
 
@@ -48,7 +52,7 @@ With these rules the shop made **547,067 euro** in 2025, the best-selling produc
 
 ## Which AI for notebook 3?
 
-Any you can use. The prompts are written for all of them.
+Any you can use. The prompts are written for all of them. A coding agent such as Copilot works too: then use the rounds of [agent_demo/](agent_demo/README.md), which give it the files instead of a notebook.
 
 - **Gemini in Colab:** in an empty code cell click **generate** in the grey line *Start coding or generate with AI*; the Gemini icon at the bottom of the notebook opens a chat that sees your notebook. Under an error you find **Explain error** and **Fix error**. You need a personal Google account and must be 18 or older; there is a daily limit. A university account may have it switched off.
 - **A chat AI in another tab** (ChatGPT, Claude, Gemini, Copilot): paste the context block from the notebook first, then the prompt, and copy the code back into the notebook.
@@ -57,27 +61,30 @@ Any you can use. The prompts are written for all of them.
 
 ## Where an AI can write code for you
 
-Checked on 30 November 2026. Names, prices and free plans change every few months, so look at the linked page before you rely on a line of this table.
+Checked on 1 December 2026. Names, prices and free plans change every few months, so look at the linked page before you rely on a line of this table.
 
 | Where the AI sits | Examples | To start for free |
 |---|---|---|
 | A chat in the browser | [ChatGPT](https://chatgpt.com/), [Claude](https://claude.ai/), [Gemini](https://gemini.google.com/) | all three have a free plan |
 | Your notebook | Gemini in [Google Colab](https://colab.research.google.com/) | free with a personal Google account |
-| Your editor | [GitHub Copilot](https://github.com/features/copilot/plans) in [Visual Studio Code](https://code.visualstudio.com/), [Cursor](https://cursor.com/) | Copilot Free has a monthly limit; Cursor has a free plan |
-| Your terminal: an agent | [Claude Code](https://code.claude.com/docs/en/overview), [OpenAI Codex](https://developers.openai.com/codex/), [OpenCode](https://opencode.ai/) | Codex is part of ChatGPT with limited use; OpenCode is open source; Claude Code needs a paid Claude plan |
+| Your editor | [GitHub Copilot](https://github.com/features/copilot/plans) in [Visual Studio Code](https://code.visualstudio.com/), [Cursor](https://cursor.com/), [Antigravity](https://antigravity.google/) | Copilot Free has a monthly limit; Cursor and Antigravity have free plans |
+| An agent in a terminal or an app | the [GitHub Copilot app](https://github.com/features/copilot), [Claude Code](https://code.claude.com/docs/en/overview), [OpenAI Codex](https://chatgpt.com/codex/pricing), [OpenCode](https://opencode.ai/) | Copilot is free for verified students; Codex is in every ChatGPT plan, the Free plan with limited use; OpenCode is open source; Claude Code needs a paid Claude plan |
 | An app builder | [Lovable](https://lovable.dev/), [Replit](https://replit.com/), [v0](https://v0.app/), [Bolt](https://bolt.new/) | most have a small free allowance |
 
-The examples are the tools developers named most often in the [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/).
+Most examples are among the tools developers named most often in the [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/).
 
 ### Offers for students
 
-Checked on 30 November 2026; read the conditions on the linked page.
+Checked on 1 December 2026; read the conditions on the linked page.
 
-- [GitHub Student Developer Pack](https://education.github.com/pack): includes GitHub Copilot for students and many other tools; you verify with your university e-mail address.
+- [GitHub Education](https://education.github.com/pack): **Copilot Student**, GitHub Copilot free for verified students, and many other tools; you verify with your university e-mail address. Then get the app at [github.com/features/copilot](https://github.com/features/copilot).
+- [OpenAI Codex](https://chatgpt.com/codex/pricing): in every ChatGPT plan, the Free plan with limited use. No student offer for Austria was found.
+- [Claude Code](https://claude.com/pricing): from the paid Claude Pro plan; free only if your university has a Claude education plan.
+- [Google Antigravity](https://antigravity.google/pricing): a free plan for individuals, with a weekly limit.
 - [JetBrains for students](https://www.jetbrains.com/academy/student-pack/): the PyCharm editor and the other JetBrains tools, free while you study.
-- [Google Gemini for students](https://gemini.google/at/students/?hl=de): the Austrian page offered a free year of Google AI Plus to students of 18 or older; it asks for a payment method and becomes a paid plan afterwards.
+- [Google Gemini for students](https://gemini.google/at/students/?hl=de): the Austrian page offers a free year of Google AI Plus to students of 18 or older, to be redeemed by 31 December 2026; it asks for a payment method and becomes a paid plan afterwards.
 
-## Sources for part 4
+## Sources for part 3
 
 - Andrej Karpathy coined "vibe coding" on [2 February 2025](https://x.com/karpathy/status/1886192184808149383) and wrote about "agentic engineering" on [4 February 2026](https://x.com/karpathy/status/2019137879310836075).
 - Collins English Dictionary, [vibe coding](https://www.collinsdictionary.com/dictionary/english/vibe-coding), Word of the Year 2025.
@@ -113,4 +120,4 @@ The notebooks read `data/orders_2025.csv` from the folder next to them when it i
 - Andrej Karpathy: photo by Gladwin Analytics, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Andrej_Karpathy,_OpenAI.png).
 - Two programmers at ENIAC, 1946: U.S. Army photo, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg).
 - The flower in notebook 3 is a sample image of scikit-learn, published on Flickr under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
-- Screenshots: Google Colab with the notebooks of this course; a Claude Code session on the course data.
+- Screenshots: Google Colab with the notebooks of this course; a Claude Code session on the course data; the GitHub Copilot app.

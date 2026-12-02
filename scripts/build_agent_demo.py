@@ -3,10 +3,11 @@
     python3 scripts/build_agent_demo.py
 
 In class the lecturer gives the shop data to a coding agent (GitHub Copilot) in four rounds: the quick question, the same
-question with our rules, a line an AI wrote that may be wrong, and customer groups with k-means. This file is the single
-source of those prompts. It writes agent_demo/: README.md (how to repeat the rounds at home), average_order_value.py
-(round 3) and customers.csv (round 4). Every number in the README is computed here again from the data and must equal
-evidence/results.json, or the script stops.
+question with our rules, an interactive dashboard with Streamlit, and customer groups with k-means; an extra round, a
+line an AI wrote that may be wrong, is for home. This file is the single source of those prompts. It writes
+agent_demo/: README.md (how to repeat the rounds at home), average_order_value.py (the extra round) and customers.csv
+(round 4). Every number in the README is computed here again from the data and must equal evidence/results.json, or the
+script stops.
 """
 import json
 import sys
@@ -38,7 +39,23 @@ and (2) the month with the highest revenue, with its revenue.
 Also print how many repeated rows you removed and how many are left.
 Write a short pandas script with comments, run it, print all."""
 
-# Round 3: the line an AI wrote (notebook 3, section 3), as a script, and the request to check it.
+# Round 3: a dashboard for the owner, with the rules of part 2, so its totals can be checked against notebook 2.
+# Lines of at most 56 characters: the prompt sits on a slide and is copied from there.
+DASHBOARD = """orders_2025.csv in this folder has one row per order line.
+Build a Streamlit dashboard for the shop owner in app.py.
+Rules: remove repeated rows first (identical in every
+column). A negative Quantity is a return: returns stay in.
+Delete no other rows. Revenue = Quantity * UnitPrice.
+An order is an invoice whose number does not start with C.
+Sidebar: choose countries, and a slider for the months.
+Top: revenue, number of orders and units sold, filtered.
+Charts: revenue by month, the 10 best products by units,
+revenue by country. Below: the filtered rows as a table,
+with a button to download them as CSV.
+Test that app.py runs without errors, but do not start
+it: tell me the command that starts it."""
+
+# The extra round: the line an AI wrote (notebook 3, section 3), as a script, and the request to check it.
 CHECK = """average_order_value.py should print the average order value
 per country. Is it right? Make a tiny table with no repeated rows:
 two orders (text invoice numbers, not starting with C) in the same
@@ -73,8 +90,9 @@ GROUPS = ("There is a CSV file customers.csv in this folder with one row per cus
 ROUNDS = {                              # one fresh folder per round: (the files the agent sees, the prompt)
     "1_quick": (["orders_2025.csv"], QUICK),
     "2_rules": (["orders_2025.csv"], PRECISE),
-    "3_check": (["orders_2025.csv", "average_order_value.py"], CHECK),
+    "3_dashboard": (["orders_2025.csv"], DASHBOARD),
     "4_customers": (["customers.csv"], GROUPS),
+    "5_check": (["orders_2025.csv", "average_order_value.py"], CHECK),
 }
 KMEANS_REFERENCE = "KMeans(n_clusters=4, random_state=0, n_init=10)"     # the settings of the group sizes we quote
 
@@ -117,16 +135,21 @@ def expected():
     same("our rules: its units", int(units.iloc[0]), R["products"]["best"]["units"])
     same("our rules: best month", int(by_month.idxmax()), R["months"]["best"]["number"])
     same("our rules: its revenue", round(float(by_month.max()), 2), R["months"]["best"]["revenue"])
+    same("round 3: the dashboard's revenue, all countries and months", round(float(data["Revenue"].sum()), 2),
+         R["revenue"]["net"])
+    same("round 3: its orders", int(data[~data["InvoiceNo"].str.startswith("C")]["InvoiceNo"].nunique()),
+         R["data"]["orders"])
     B = R["bug"]
     wrong = data.groupby("Country")["Revenue"].mean().sort_values(ascending=False).round(2)
-    same("round 3: the wrong line's top country", wrong.index[0], B["country"])
-    same("round 3: its value", float(wrong.iloc[0]), B["wrong_top"])
+    same("extra round: the wrong line's top country", wrong.index[0], B["country"])
+    same("extra round: its value", float(wrong.iloc[0]), B["wrong_top"])
     orders = data[~data["InvoiceNo"].str.startswith("C")]
     right = (data.groupby("Country")["Revenue"].sum() / orders.groupby("Country")["InvoiceNo"].nunique()).round(2)
-    same("round 3: the right value", float(right[B["country"]]), B["right_top"])
-    same("round 3: every country, right", {k: float(v) for k, v in right.items()}, B["right"])
-    same("round 3: every country, wrong", {k: float(v) for k, v in wrong.items()}, B["wrong"])
-    same("round 3: the wrong line keeps the ranking", list(wrong.index), list(right.sort_values(ascending=False).index))
+    same("extra round: the right value", float(right[B["country"]]), B["right_top"])
+    same("extra round: every country, right", {k: float(v) for k, v in right.items()}, B["right"])
+    same("extra round: every country, wrong", {k: float(v) for k, v in wrong.items()}, B["wrong"])
+    same("extra round: the wrong line keeps the ranking", list(wrong.index),
+         list(right.sort_values(ascending=False).index))
     lecturer_copy = ROOT / "evidence" / "customers_segments.csv"          # lecturer only: not on the course page
     if lecturer_copy.exists():
         mine = customers_table()
@@ -144,7 +167,7 @@ def expected():
              sorted(R["customers"]["sizes_scaled"], reverse=True))
     except ImportError:
         print("scikit-learn is missing: the group sizes of round 4 were not checked")
-    return {"raw_units": int(raw_units.iloc[0]), "rows_after": len(data),
+    return {"raw_units": int(raw_units.iloc[0]), "rows_after": len(data), "units_sold": int(data["Quantity"].sum()),
             "scaled": sorted(R["customers"]["sizes_scaled"], reverse=True),
             "unscaled": sorted((b["customers"] for b in R["customers"]["unscaled_bands"]), reverse=True)}
 
@@ -172,14 +195,15 @@ def readme(E):
     return f"""# A coding agent on the shop data
 
 In class you saw a coding agent, **GitHub Copilot**, answer the questions of notebook 2 live: the quick question, the
-same question with our rules, and a line an AI wrote that runs and is wrong (round 4, customer groups with k-means,
-if there was time). Here is how to repeat all four rounds on your own computer, with Copilot or any other coding agent
-(Claude Code, Codex, Antigravity). Every round has a check, so you know whether the agent was right.
+same question with our rules, and an interactive dashboard for the owner, built with Streamlit (round 4, customer
+groups with k-means, if there was time). Here is how to repeat all four rounds on your own computer, with Copilot or
+any other coding agent (Claude Code, Codex, Antigravity), and one extra round: a line an AI wrote that runs and is
+wrong. Every round has a check, so you know whether the agent was right.
 
 ## Set up once
 
 1. **Python** from [python.org](https://www.python.org/downloads/) (on Windows tick *Add python.exe to PATH*), then in
-   a terminal: `python -m pip install pandas scikit-learn`. The agent runs its code with this Python.
+   a terminal: `python -m pip install pandas scikit-learn streamlit`. The agent runs its code with this Python.
 2. **A coding agent.** GitHub Copilot is free for verified students as **Copilot Student**: verify at
    [GitHub Education]({EDUCATION_URL}) with your university e-mail address, then get the app at
    [{COPILOT_URL.replace('https://', '')}]({COPILOT_URL}).
@@ -215,9 +239,37 @@ Check: **{P['product']}** with **{n0(P['units'])}** units, month **{M['number']}
 and **{n0(R['data']['repeated_rows'])} repeated rows removed, {n0(E['rows_after'])} rows left**. Read its sentences too:
 do they say the same as its printed numbers?
 
-## Round 3: is this line right?
+## Round 3: a dashboard for the owner
 
-Folder `3_check`: [orders_2025.csv](../data/orders_2025.csv) and [average_order_value.py](average_order_value.py).
+Folder `3_dashboard`: [orders_2025.csv](../data/orders_2025.csv) again. New session:
+
+{quote(DASHBOARD)}
+
+Then start it yourself in a terminal in that folder: `python -m streamlit run app.py`. The dashboard opens in your
+browser, on your own computer (`localhost:8501`); `Ctrl+C` in the terminal stops it. Play with the filters: every
+change runs the script again.
+
+Check: with **all countries and all twelve months** chosen, it must show a revenue of **{R['revenue']['net']:,.2f}**
+euro and **{n0(R['data']['orders'])}** orders, the numbers of notebook 2, and **{n0(E['units_sold'])}** units sold. The
+chart of the best products must have **{P['product']}** at the top with **{n0(P['units'])}** units, and the month
+chart **month {M['number']}** highest, with **{M['revenue']:,.2f}** euro. A dashboard can look perfect and still count
+wrongly: if a number differs, ask the agent which rows it left out or counted twice.
+
+## Round 4: customer groups
+
+Folder `4_customers`: [customers.csv](customers.csv). New session:
+
+{quote(GROUPS)}
+
+The prompt does not mention scaling, on purpose: look for `StandardScaler` in the code. Our reference results with
+`{KMEANS_REFERENCE}`: with scaling the four groups have {', '.join(map(str, E['scaled']))} customers; without it
+{', '.join(map(str, E['unscaled']))}, bands of order value, where a regular with twelve orders a year sits with a
+one-time buyer. Other settings (another `random_state`, `n_init="auto"`) can give other sizes; what matters is
+whether both columns were scaled before the distances were measured. Notebook 3, section 4, explains why.
+
+## An extra round: is this line right?
+
+Folder `5_check`: [orders_2025.csv](../data/orders_2025.csv) and [average_order_value.py](average_order_value.py).
 First run it yourself in a terminal in that folder (`python average_order_value.py`): would you trust it? Then, in a
 new session:
 
@@ -240,18 +292,6 @@ count the different invoices that do not start with C. Agents follow the words o
 one left the C invoices out and another put the repeated rows back in. If you cannot repair it, the calculation of
 notebook 2, section 5.3, is the right one.
 
-## Round 4: customer groups
-
-Folder `4_customers`: [customers.csv](customers.csv). New session:
-
-{quote(GROUPS)}
-
-The prompt does not mention scaling, on purpose: look for `StandardScaler` in the code. Our reference results with
-`{KMEANS_REFERENCE}`: with scaling the four groups have {', '.join(map(str, E['scaled']))} customers; without it
-{', '.join(map(str, E['unscaled']))}, bands of order value, where a regular with twelve orders a year sits with a
-one-time buyer. Other settings (another `random_state`, `n_init="auto"`) can give other sizes; what matters is
-whether both columns were scaled before the distances were measured. Notebook 3, section 4, explains why.
-
 ## The three checks
 
 1. **Read it:** which rows feed the final number?
@@ -265,7 +305,7 @@ whether both columns were scaled before the distances were measured. Notebook 3,
 def main():
     E = expected()
     OUT.mkdir(exist_ok=True)
-    (OUT / "average_order_value.py").write_text(WRONG_SCRIPT, encoding="utf-8", newline="\n")
+    (OUT / "average_order_value.py").write_text(WRONG_SCRIPT, encoding="utf-8", newline="\n")         # the extra round
     customers_table().to_csv(OUT / "customers.csv", index=False, lineterminator="\n")
     (OUT / "README.md").write_text(readme(E), encoding="utf-8", newline="\n")
     print("wrote agent_demo/ (README.md, average_order_value.py, customers.csv); every answer matches the evidence")

@@ -28,7 +28,7 @@ If a button does not open, copy the address: «COLAB1», «COLAB2», «COLAB3».
 
 ## A coding agent on the shop data
 
-In class GitHub Copilot answered the questions of notebook 2 live: the quick question, the same question with our rules, and a line an AI wrote that runs and is wrong (a fourth round, customer groups with k-means, if there was time). [agent_demo/](agent_demo/README.md) has all four prompts, the files and a check for every round, so you can repeat them with Copilot or any other coding agent. Copilot is free for verified students: see the offers below.
+In class GitHub Copilot answered the questions of notebook 2 live: the quick question, the same question with our rules, and an interactive dashboard for the owner, built with Streamlit (a fourth round, customer groups with k-means, if there was time). [agent_demo/](agent_demo/README.md) has all four prompts, an extra round (a line an AI wrote that runs and is wrong), the files and a check for every round, so you can repeat them with Copilot or any other coding agent. Copilot is free for verified students: see the offers below.
 
 ## The data
 

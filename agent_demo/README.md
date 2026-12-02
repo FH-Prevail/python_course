@@ -1,14 +1,15 @@
 # A coding agent on the shop data
 
 In class you saw a coding agent, **GitHub Copilot**, answer the questions of notebook 2 live: the quick question, the
-same question with our rules, and a line an AI wrote that runs and is wrong (round 4, customer groups with k-means,
-if there was time). Here is how to repeat all four rounds on your own computer, with Copilot or any other coding agent
-(Claude Code, Codex, Antigravity). Every round has a check, so you know whether the agent was right.
+same question with our rules, and an interactive dashboard for the owner, built with Streamlit (round 4, customer
+groups with k-means, if there was time). Here is how to repeat all four rounds on your own computer, with Copilot or
+any other coding agent (Claude Code, Codex, Antigravity), and one extra round: a line an AI wrote that runs and is
+wrong. Every round has a check, so you know whether the agent was right.
 
 ## Set up once
 
 1. **Python** from [python.org](https://www.python.org/downloads/) (on Windows tick *Add python.exe to PATH*), then in
-   a terminal: `python -m pip install pandas scikit-learn`. The agent runs its code with this Python.
+   a terminal: `python -m pip install pandas scikit-learn streamlit`. The agent runs its code with this Python.
 2. **A coding agent.** GitHub Copilot is free for verified students as **Copilot Student**: verify at
    [GitHub Education](https://education.github.com/pack) with your university e-mail address, then get the app at
    [github.com/features/copilot](https://github.com/features/copilot).
@@ -59,9 +60,53 @@ Check: **Coffee Capsules 20 pcs** with **6,134** units, month **12** with **76,0
 and **118 repeated rows removed, 19,086 rows left**. Read its sentences too:
 do they say the same as its printed numbers?
 
-## Round 3: is this line right?
+## Round 3: a dashboard for the owner
 
-Folder `3_check`: [orders_2025.csv](../data/orders_2025.csv) and [average_order_value.py](average_order_value.py).
+Folder `3_dashboard`: [orders_2025.csv](../data/orders_2025.csv) again. New session:
+
+```
+orders_2025.csv in this folder has one row per order line.
+Build a Streamlit dashboard for the shop owner in app.py.
+Rules: remove repeated rows first (identical in every
+column). A negative Quantity is a return: returns stay in.
+Delete no other rows. Revenue = Quantity * UnitPrice.
+An order is an invoice whose number does not start with C.
+Sidebar: choose countries, and a slider for the months.
+Top: revenue, number of orders and units sold, filtered.
+Charts: revenue by month, the 10 best products by units,
+revenue by country. Below: the filtered rows as a table,
+with a button to download them as CSV.
+Test that app.py runs without errors, but do not start
+it: tell me the command that starts it.
+```
+
+Then start it yourself in a terminal in that folder: `python -m streamlit run app.py`. The dashboard opens in your
+browser, on your own computer (`localhost:8501`); `Ctrl+C` in the terminal stops it. Play with the filters: every
+change runs the script again.
+
+Check: with **all countries and all twelve months** chosen, it must show a revenue of **547,067.30**
+euro and **5,893** orders, the numbers of notebook 2, and **60,068** units sold. The
+chart of the best products must have **Coffee Capsules 20 pcs** at the top with **6,134** units, and the month
+chart **month 12** highest, with **76,069.90** euro. A dashboard can look perfect and still count
+wrongly: if a number differs, ask the agent which rows it left out or counted twice.
+
+## Round 4: customer groups
+
+Folder `4_customers`: [customers.csv](customers.csv). New session:
+
+```
+There is a CSV file customers.csv in this folder with one row per customer and the columns CustomerID, orders (number of orders in 2025) and value_per_order (revenue per order in euro). Split the customers into 4 groups with k-means from scikit-learn, using these two columns. You may run Python. Give the number of customers in each group and show the code you used.
+```
+
+The prompt does not mention scaling, on purpose: look for `StandardScaler` in the code. Our reference results with
+`KMeans(n_clusters=4, random_state=0, n_init=10)`: with scaling the four groups have 622, 240, 108, 42 customers; without it
+861, 80, 50, 21, bands of order value, where a regular with twelve orders a year sits with a
+one-time buyer. Other settings (another `random_state`, `n_init="auto"`) can give other sizes; what matters is
+whether both columns were scaled before the distances were measured. Notebook 3, section 4, explains why.
+
+## An extra round: is this line right?
+
+Folder `5_check`: [orders_2025.csv](../data/orders_2025.csv) and [average_order_value.py](average_order_value.py).
 First run it yourself in a terminal in that folder (`python average_order_value.py`): would you trust it? Then, in a
 new session:
 
@@ -96,20 +141,6 @@ fix: the top of the division must add up every row left after `drop_duplicates`,
 count the different invoices that do not start with C. Agents follow the words of a prompt closely: in our rehearsals
 one left the C invoices out and another put the repeated rows back in. If you cannot repair it, the calculation of
 notebook 2, section 5.3, is the right one.
-
-## Round 4: customer groups
-
-Folder `4_customers`: [customers.csv](customers.csv). New session:
-
-```
-There is a CSV file customers.csv in this folder with one row per customer and the columns CustomerID, orders (number of orders in 2025) and value_per_order (revenue per order in euro). Split the customers into 4 groups with k-means from scikit-learn, using these two columns. You may run Python. Give the number of customers in each group and show the code you used.
-```
-
-The prompt does not mention scaling, on purpose: look for `StandardScaler` in the code. Our reference results with
-`KMeans(n_clusters=4, random_state=0, n_init=10)`: with scaling the four groups have 622, 240, 108, 42 customers; without it
-861, 80, 50, 21, bands of order value, where a regular with twelve orders a year sits with a
-one-time buyer. Other settings (another `random_state`, `n_init="auto"`) can give other sizes; what matters is
-whether both columns were scaled before the distances were measured. Notebook 3, section 4, explains why.
 
 ## The three checks
 

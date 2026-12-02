@@ -36,54 +36,7 @@
     "no_customer_rows_raw": 1277,
     "austria_rows_raw": 11362,
     "rows_50_units_raw": 1,
-    "guest_orders_share": 8.8,
-    "sample_rows": [
-      {
-        "InvoiceNo": "540056",
-        "Description": "Espresso Beans 1 kg",
-        "Quantity": 1,
-        "InvoiceDate": "2025-01-02 11:56",
-        "UnitPrice": "24.90",
-        "CustomerID": "13920",
-        "Country": "Austria"
-      },
-      {
-        "InvoiceNo": "540056",
-        "Description": "Coffee Capsules 20 pcs",
-        "Quantity": 1,
-        "InvoiceDate": "2025-01-02 11:56",
-        "UnitPrice": "7.90",
-        "CustomerID": "13920",
-        "Country": "Austria"
-      },
-      {
-        "InvoiceNo": "540056",
-        "Description": "Biscotti 200 g",
-        "Quantity": 1,
-        "InvoiceDate": "2025-01-02 11:56",
-        "UnitPrice": "4.90",
-        "CustomerID": "13920",
-        "Country": "Austria"
-      },
-      {
-        "InvoiceNo": "C570001",
-        "Description": "Organic Arabica 500 g",
-        "Quantity": -1,
-        "InvoiceDate": "2025-01-08 08:13",
-        "UnitPrice": "15.90",
-        "CustomerID": "",
-        "Country": "Austria"
-      },
-      {
-        "InvoiceNo": "C570002",
-        "Description": "Paper Filters 100 pcs",
-        "Quantity": -4,
-        "InvoiceDate": "2025-01-08 08:34",
-        "UnitPrice": "3.90",
-        "CustomerID": "14950",
-        "Country": "Austria"
-      }
-    ]
+    "guest_orders_share": 8.8
   },
   "revenue": {
     "net": 547067.3,

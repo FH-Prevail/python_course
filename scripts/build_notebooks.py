@@ -222,6 +222,14 @@ print(len(data))    # how many items
 # CHECK: 1, john, 10, [3, 'john'], 6
 '''),
     md("""
+Every item has two positions: one counted from the front, starting at 0, and one counted from the end, starting at -1. A slice stops **before** its end position, so `data[2:4]` takes positions 2 and 3.
+
+| Item | `1` | `4` | `3` | `"john"` | `44` | `10` |
+|---|---|---|---|---|---|---|
+| Position | 0 | 1 | 2 | 3 | 4 | 5 |
+| From the end | -6 | -5 | -4 | -3 | -2 | -1 |
+"""),
+    md("""
 ## 3. Conditions
 
 A program decides with `if`. Mind the **colon** at the end of the `if` line and the **indentation** (four spaces) below it: the indented lines belong to the condition. `==` compares two values, `=` gives a name to a value.
@@ -266,6 +274,19 @@ print("units after returns:", units)
 # CHECK: units after returns: 6
 '''),
     md("""
+What the loop does, round by round:
+
+| Round | `q` | `units` after the round |
+|---|---|---|
+| start | | 0 |
+| 1 | 2 | 2 |
+| 2 | 1 | 3 |
+| 3 | -1 | 2 |
+| 4 | 4 | 6 |
+
+That is the whole idea of adding up a column. In notebook 2 pandas does it for a whole table, without a loop.
+"""),
+    md("""
 ## 5. Functions
 
 A function is a small machine: values go in, a result comes out. You write it once with `def` and use it as often as you like.
@@ -279,6 +300,12 @@ print(line_total(3, 8.90))
 print(line_total(-1, 29.90))        # a return has a negative value
 # CHECK: 26.7 and -29.9
 '''),
+    md("""
+- `def` starts the function, then come its name, its inputs in brackets and a colon. The indented lines below are its body.
+- `return` hands the result back.
+- The text in triple quotes says what the function does.
+- Functions you did not write work the same way: `print()`, `round()`, `len()`.
+"""),
     md("""
 ## 6. Put it together: three order lines
 
@@ -575,6 +602,18 @@ One row is one **order line**: one product on one invoice.
 | `UnitPrice` | price of one unit in euro |
 | `CustomerID` | the customer number |
 | `Country` | where the customer lives |
+
+### A DataFrame in two moves
+
+Square brackets pick from a DataFrame. With a **column name** inside they pick one column. With a **condition** inside they pick the **rows** where the condition is true. The next sections use both moves all the time.
+"""),
+    code('''
+print(data["Quantity"].head(3))         # a column: its first three values
+data[data["Quantity"] < 0].head(3)      # the rows where the condition is true: the first three with a negative Quantity
+# CHECK: the first three negative quantities: -1, -4 and -3
+'''),
+    md("""
+What is odd about these three rows? Look before you read on: the quantity is negative, the invoice number starts with `C`, and the first row has no `CustomerID` (`NaN` means "no value"). Section 3 decides what to do with such rows.
 """),
     md("""
 Two more tools look at the whole table at once, `info()` and `describe()`; you run them at home, in the last part of this notebook. They show three things we come back to in section 3:
@@ -677,6 +716,9 @@ plt.xlabel("units, after returns")
 plt.ylabel("")
 plt.show()
 '''),
+    md("""
+Coffee capsules lead **by units**, with **«products.best.units» units**. Remember this number: in part 3 it is the check for the AI's answer. "What sells best?" could also mean **by revenue**, and then another product wins (task A, at home). Neither answer is wrong: the owner has to say what "best" means, or you do and write it down.
+"""),
     md("### 5.2 When do we sell?"),
     code('''
 by_month = data.groupby("Month")["Revenue"].sum()
@@ -757,9 +799,9 @@ raw.info()          # the columns, how many values each has, and their types
 raw.describe()      # count, mean, smallest and largest value of every number column
 '''),
     md("""
-### A DataFrame in three moves
+### More moves with a DataFrame
 
-Pick **a column** with its name in square brackets, pick **rows** with a condition, and combine both.
+The two moves of section 2 on the export as it came: count the values of one column, keep the rows of one country, and count the different products.
 """),
     code('''
 print(raw["Country"].value_counts())                # one column, its values counted
@@ -1007,7 +1049,9 @@ NB3_HOME = [
 
 An AI can also write code you could not write yourself yet. That is its biggest gift and its biggest risk: you still have to judge the result.
 
-The owner asks: *"Do we have different kinds of customers?"* A method for this is **k-means clustering**: it sorts rows into k groups so that the members of a group are similar. First we build a table with one row per customer. This is a question about customers, so rule 4 applies: we leave the guests out.
+The owner asks: *"Do we have different kinds of customers?"* A method for this is **k-means clustering**: it sorts rows into k groups so that the members of a group are similar. It works in three steps: (1) put k centres at random; (2) every customer joins the nearest centre; (3) every centre moves to the middle of its group. Steps 2 and 3 repeat until no customer changes its group. Nobody tells it the groups: that is what *unsupervised* means.
+
+First we build a table with one row per customer. This is a question about customers, so rule 4 applies: we leave the guests out.
 """),
     code('''
 def customer_table():

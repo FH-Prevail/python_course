@@ -117,14 +117,6 @@ def main():
         "rows_50_units_raw": int((raw["Quantity"] >= 50).sum()),
     }
     R["data"]["guest_orders_share"] = round(100 * R["data"]["guest_orders"] / R["data"]["orders"], 1)
-    # five rows for the slide "A DataFrame In One Picture": the first Austrian order with three lines, and two returns
-    first = next(g for _, g in orders[orders["Country"] == "Austria"].groupby("InvoiceNo", sort=False) if len(g) == 3)
-    some_returns = data[(data["Quantity"] < 0) & (data["Quantity"] > -10)].head(2)
-    R["data"]["sample_rows"] = [
-        {"InvoiceNo": r["InvoiceNo"], "Description": r["Description"], "Quantity": int(r["Quantity"]),
-         "InvoiceDate": r["InvoiceDate"].strftime("%Y-%m-%d %H:%M"), "UnitPrice": f"{r['UnitPrice']:.2f}",
-         "CustomerID": "" if pd.isna(r["CustomerID"]) else str(int(r["CustomerID"])), "Country": r["Country"]}
-        for _, r in pd.concat([first, some_returns]).iterrows()]
     stop((data.loc[data["Quantity"] < 0, "InvoiceNo"].str.startswith("C")).all()
          and (data.loc[is_return_invoice, "Quantity"] < 0).all(), "returns and C invoices must be the same rows")
     stop(len(R["data"]["repeated_days"]) == 2, "the repeated rows must come from two days")
@@ -306,9 +298,9 @@ def main():
          "the business customers should be few and bring more than half of the revenue")
     out = ROOT / "evidence" / "results.json"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps(R, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(R, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")   # LF on Windows too
     # the customer table with its segment, for the figures of the deck (lecturer side) and for checks
-    customers.assign(segment=segment, unscaled=unscaled).to_csv(ROOT / "evidence" / "customers_segments.csv")
+    customers.assign(segment=segment, unscaled=unscaled).to_csv(ROOT / "evidence" / "customers_segments.csv", lineterminator="\n")
     print(f"evidence/results.json written: {R['data']['rows_raw']:,} rows in the export, "
           f"{R['data']['rows']:,} after repeats, revenue {R['revenue']['net']:,.2f} euro, "
           f"best product {R['products']['best']['product']} ({R['products']['best']['units']:,} units)")

@@ -119,5 +119,10 @@ The notebooks read `data/orders_2025.csv` from the folder next to them when it i
 - Guido van Rossum: photo by Daniel Stroud, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Guido-portrait-2014.jpg).
 - Andrej Karpathy: photo by Gladwin Analytics, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Andrej_Karpathy,_OpenAI.png).
 - Two programmers at ENIAC, 1946: U.S. Army photo, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg).
+- Visual Studio Code: screenshot by Blocky Player, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_VSCode_User_Interface.png), cropped.
+- PyCharm: screenshot by VulcanSphere, [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PyCharm_2021.1_Community_Edition_screenshot.png), cropped.
+- Spyder: screenshot by زاهد فتحی زاده, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spyder_IDE.png), cropped.
+- Jupyter: screenshot by Andrey Yakimchik, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jupyter_Notebook.png), cropped.
+- The Python installer for Windows: screenshot (an older version) from the [Python documentation](https://docs.python.org/3/using/windows.html), © Python Software Foundation, [PSF License](https://docs.python.org/3/license.html).
 - The flower in notebook 3 is a sample image of scikit-learn, published on Flickr under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
-- Screenshots: Google Colab with the notebooks of this course; a Claude Code session on the course data; the GitHub Copilot app.
+- Screenshots: Google Colab with the notebooks of this course; a Claude Code session on the course data; the GitHub Copilot app; python.org/downloads on 2 December 2026.
